@@ -1,0 +1,64 @@
+run:
+  model: Qwen/Qwen3-4B-Instruct-2507
+  output_dir: out
+  data_dir: data
+  loraLand: build/model
+
+artifacts:
+  story_seed_ids:
+    target: out/story_seed_ids.json
+  new_story_ids:
+    target: out/new_story_ids.json
+  kag_segments:
+    target: out/kag_segments.jsonl
+
+# DESIGN:
+#   Mirrors writeStory's KAG flow exactly. The KAG unit ("story" in the
+#   framework memo) is a TURN-WINDOW SEGMENT of a ChatGPT conversation, not
+#   a whole conversation — chats often shift topic mid-stream, so fine
+#   granularity is the point. Each segment is saved as a
+#   `storyByID{<conv>__seg_NNN}.json` record so the existing
+#   oracle_ask_sqlite / prepare_kag_segments_sqlite steps need no changes
+#   when the oracle work is un-deferred.
+#
+#   Source: four `conversations-NNN.json` files from an unpacked OpenAI
+#   export (default ~/Downloads/OpenAI-export/User Online Activity/...).
+#   Override `chat_export_dir` in pipe-local override.yaml to point at a
+#   different unpacked export.
+#
+#   The oracle step is intentionally gated `depends_on: [never]` for now.
+#   The user has asked to defer classification. Drop the `[never]` (or
+#   override `depends_on` in override.yaml) when ready to classify.
+
+seed_chat_sqlite:
+  run: kag_oracle_ite/seed_chat_sqlite.coffee
+  depends_on: []
+  needs: []
+  makes: [story_seed_ids]
+  chat_export_dir: /Users/jahbini/Downloads/OpenAI-export/User Online Activity/Conversations__692c42c0b4ab1b217539c2819c94c1a6d36d9e09e276e753bbaf14aea8c7f5e6-chatgpt-0001
+  segment_messages: 6
+  segment_stride: 4
+  include_roles: [user, assistant]
+
+oracle_ask_sqlite:
+  run: kag_oracle_ite/oracle_ask_sqlite.coffee
+  depends_on: [never]
+  needs: [story_seed_ids]
+  makes: [new_story_ids]
+  model_dir: build/model4
+  batch_size: 4
+  mlx:
+    max-tokens: 80
+    max-kv-size: 1024
+
+prepare_kag_segments_sqlite:
+  run: kag_oracle_ite/prepare_kag_segments_sqlite.coffee
+  # Gated off with `depends_on: [never]` (the fused runner's off-switch) because
+  # its only producer, oracle_ask_sqlite, is itself deferred (also `[never]`).
+  # The fused runner SKIPS a `[never]` step and then rejects any step that still
+  # depends on the skipped one — so a deferred consumer must be gated too, not
+  # left pointing at the skipped producer. When classification is un-deferred,
+  # restore: `depends_on: [oracle_ask_sqlite]` (and ungate oracle_ask_sqlite).
+  depends_on: [never]
+  needs: [new_story_ids]
+  makes: [kag_segments]

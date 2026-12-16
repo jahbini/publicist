@@ -1,0 +1,29 @@
+priority_audiences:
+  - technical_press
+  - industry_partners
+  - research_labs
+  - pilot_customers
+  - golden_ratio_math
+  - private_space_companies
+  - advanced_manufacturing
+  - space_architecture
+  - alternative_science_communities
+audience_overrides:
+  technical_press:
+    angle: Explain the structural system, inventory simplicity, and orbital assembly value.
+  industry_partners:
+    angle: Show where the system fits future in-space construction and manufacturing partnerships.
+  research_labs:
+    angle: Emphasize experimental validation, geometric rigor, and orbital structure research value.
+  pilot_customers:
+    angle: Focus on near-term deployment paths for robotic assembly and modular orbital infrastructure.
+  golden_ratio_math:
+    angle: Connect the geometry to phi-adjacent proportion, Platonic structures, and mathematical elegance.
+  private_space_companies:
+    angle: Show how the frame system could support commercial stations, scaffolds, and in-space construction platforms.
+  advanced_manufacturing:
+    angle: Highlight the two-part inventory, modular fabrication logic, and robotic assembly workflow.
+  space_architecture:
+    angle: Frame the system as a practical building block for large orbital habitats and structural shells.
+  alternative_science_communities:
+    angle: Position the project for systems-thinking, future infrastructure, and unconventional research audiences.

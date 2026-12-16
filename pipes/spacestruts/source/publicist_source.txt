@@ -1,0 +1,9 @@
+Campaign: SpaceStruts Orbital Frames
+Brand: SpaceStruts
+City: Upper Earth Orbit, Orbit around sun
+
+SpaceStruts develops rigid triangular structural frames assembled from only two part types for large orbital construction by simple robots.
+
+The system is designed around two triangular components that can be joined into larger Platonic and neo-Platonic structural forms, enabling modular space scaffolding, habitat frames, and other orbital infrastructure.
+
+The campaign should emphasize geometric elegance, manufacturing simplicity, robotic assembly, and the long-term potential for scalable in-space construction.

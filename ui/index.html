@@ -53,6 +53,163 @@
       padding: 16px;
       box-shadow: 0 4px 18px rgba(43, 45, 40, 0.06);
     }
+    .workflow-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 18px;
+    }
+    .workflow-nav a {
+      text-decoration: none;
+      color: var(--accent);
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .workflow-stack {
+      display: grid;
+      gap: 18px;
+    }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .contact-layout-main,
+    .contact-layout-side {
+      display: grid;
+      gap: 18px;
+      align-items: start;
+    }
+    .workflow-section {
+      display: grid;
+      gap: 14px;
+    }
+    .section-intro {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+    .section-grid.single {
+      grid-template-columns: 1fr;
+    }
+    .subpanel {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .subpanel > summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #faf7f0;
+      border-bottom: 1px solid transparent;
+    }
+    .subpanel[open] > summary {
+      border-bottom-color: var(--line);
+    }
+    .subpanel-body {
+      padding: 16px;
+    }
+    .artifact-path {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: var(--mono);
+      margin-top: 6px;
+    }
+    .compact-list {
+      display: grid;
+      gap: 10px;
+    }
+    .compact-row {
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+      font-size: 14px;
+    }
+    .compact-row:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+    .system-section > summary {
+      background: #f4efe4;
+    }
+    .folder-list {
+      display: grid;
+      gap: 14px;
+    }
+    .folder-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .folder-card > summary {
+      cursor: pointer;
+      padding: 14px 16px;
+      background: #faf7f0;
+      font-weight: 700;
+    }
+    .folder-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      font-weight: 400;
+      font-size: 12px;
+    }
+    .folder-pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 8px;
+      background: #fffdf8;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+    .folder-body {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+    .folder-section {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .folder-section > summary {
+      cursor: pointer;
+      padding: 10px 12px;
+      background: #f7f3ea;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .folder-section-body {
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .folder-kv {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 6px 10px;
+      font-size: 14px;
+    }
+    .folder-kv .k {
+      color: var(--muted);
+    }
     .hero {
       display: flex;
       justify-content: space-between;
@@ -497,6 +654,8 @@
       .grid { grid-template-columns: 1fr; }
       .hero { flex-direction: column; align-items: start; }
       .yaml-grid { grid-template-columns: 1fr; }
+      .section-grid { grid-template-columns: 1fr; }
+      .contact-layout { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -510,216 +669,256 @@
       <div id="run-status" class="status">unknown</div>
     </div>
 
-	    <div class="grid">
-      <div class="column">
-	      <section class="panel">
-	        <h2>Pipe</h2>
-	        <div class="controls">
-	          <div id="pipe-current" class="mono"></div>
-	          <label>
-	            Switch UI To Pipe
-	            <select id="pipe-select"></select>
-	          </label>
-	          <button id="switch-pipe-button" type="button">Switch Pipe UI</button>
-	          <button id="merge-pipe-button" type="button">Merge Adapter And SQLite From Other Machine</button>
-	          <div id="merge-result" class="hint mono"></div>
-	          <div id="merge-status" class="hint mono"></div>
-	        </div>
-	      </section>
+    <nav class="workflow-nav">
+      <a href="#contact-folders">Contact Folders</a>
+      <a href="#advanced-raw">Advanced / Raw</a>
+    </nav>
 
-	      <section class="panel">
-	        <h2>Run</h2>
-	        <div id="run-kv" class="kv"></div>
-	      </section>
-
-	      <section class="panel">
-	        <h2>Controls</h2>
-	        <div class="controls">
-	          <label>
-	            Pipeline
-	            <select id="pipeline-select"></select>
-	          </label>
-          <div>
-            <div class="hint" style="margin-bottom:6px;">Recipe UI Fields</div>
-            <div id="ui-fields" class="controls"></div>
-          </div>
-          <label class="checkbox-row">
-            <input id="continuous-checkbox" type="checkbox">
-            <span>Restart after 60 second cooldown until pipeline shutdown</span>
-          </label>
-          <button id="launch-button" type="button">Write Override And Run</button>
-          <button id="kill-button" type="button">Kill Run</button>
-          <div id="launch-result" class="hint mono"></div>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2>Campaign Source Text</h2>
-        <div id="publicist-source-summary" class="hint mono"></div>
-        <div id="publicist-source-path" class="hint mono" style="margin-top:6px;"></div>
-        <div class="controls" style="margin-top:12px;">
-          <textarea id="publicist-source-editor" spellcheck="false"></textarea>
-          <div class="button-row">
-            <button id="publicist-source-save-button" type="button">Save Source</button>
-          </div>
-          <div id="publicist-source-status" class="hint mono"></div>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2>Campaign Config</h2>
-        <div id="publicist-campaign-config-summary" class="hint mono"></div>
-        <div id="publicist-campaign-config-path" class="hint mono" style="margin-top:6px;"></div>
-        <div class="controls" style="margin-top:12px;">
-          <textarea id="publicist-campaign-config-editor" spellcheck="false"></textarea>
-          <div class="button-row">
-            <button id="publicist-campaign-config-save-button" type="button">Save Campaign Config</button>
-          </div>
-          <div id="publicist-campaign-config-status" class="hint mono"></div>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2>Research Results</h2>
-        <div id="research-results-summary" class="hint mono"></div>
-        <div id="research-results-source" class="hint mono" style="margin-top:6px;"></div>
-        <div class="hint" style="margin-top:8px;">
-          To change what gets fetched, copy the <strong>request_id</strong> shown on a result below, then find that same <strong>request_id</strong> in the <strong>Research Requests</strong> panel and edit its allowed domains there.
-        </div>
-        <div id="research-results-blocks" class="insight-blocks" style="margin-top:12px;"></div>
-      </section>
-
-      <section class="panel">
-        <h2>Recipe And Overrides</h2>
-        <div class="hint" style="margin-bottom:10px;">
-          Recipe is the background. Human override stays separate. UI writes control_override. experiment.yaml is the effective next run.
-        </div>
-        <div class="yaml-grid">
-          <div class="yaml-pane">
-            <label>
-              Recipe Background
-              <textarea id="recipe-viewer" class="yaml-readonly" spellcheck="false" readonly></textarea>
-            </label>
-          </div>
-          <div class="yaml-pane">
-            <label>
-              Human Override
-              <textarea id="human-override-editor" spellcheck="false"></textarea>
-            </label>
-            <div id="human-override-status" class="hint mono"></div>
-          </div>
-          <div class="yaml-pane">
-            <label>
-              UI Control Override
-              <textarea id="control-override-viewer" class="yaml-readonly" spellcheck="false" readonly></textarea>
-            </label>
-            <div id="control-override-status" class="hint mono"></div>
-          </div>
-          <div class="yaml-pane">
-            <label>
-              Effective experiment.yaml
-              <textarea id="experiment-viewer" class="yaml-readonly" spellcheck="false" readonly></textarea>
-            </label>
-          </div>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2>SQLite Insights</h2>
-        <div id="sqlite-insights-summary" class="hint mono"></div>
-        <div id="sqlite-insights-source" class="hint mono" style="margin-top:6px;"></div>
-        <div id="sqlite-insights-blocks" class="insight-blocks" style="margin-top:12px;"></div>
-      </section>
-
-      <section class="panel">
-        <h2>Error Log</h2>
-        <pre id="latest-err"></pre>
-      </section>
-
-      <section class="panel">
-        <h2>Log Log</h2>
-        <pre id="latest-log"></pre>
-      </section>
+    <div class="contact-layout">
+      <div class="contact-layout-main">
+        <section class="panel workflow-section" id="contact-folders">
+          <h2>Contact Folders</h2>
+          <div class="section-intro">One folder per possible contact or target, with the latest research, review, discovery, draft, and outreach state shown together.</div>
+          <div id="contact-folders-summary" class="hint mono"></div>
+          <div id="contact-folders-source" class="artifact-path"></div>
+          <div id="contact-folders-list" class="folder-list" style="margin-top:12px;"></div>
+        </section>
       </div>
 
-      <div class="column">
-      <section class="panel">
-        <h2>Target Candidates</h2>
-        <div id="target-candidates-summary" class="hint mono"></div>
-        <div id="target-candidates-source" class="hint mono" style="margin-top:6px;"></div>
-        <div id="target-candidates-groups" class="research-groups" style="margin-top:12px;"></div>
-      </section>
+      <div class="contact-layout-side">
+        <details class="panel workflow-section system-section" id="advanced-raw">
+        <summary><strong>Advanced / Raw Artifacts</strong></summary>
+        <div class="section-intro" style="margin-top:12px;">The artifact-oriented panes remain here for debugging and cross-checking.</div>
+        <div class="workflow-stack" style="margin-top:12px;">
+      <section class="panel workflow-section" id="campaign-setup">
+        <h2>Campaign Setup</h2>
+        <div class="section-intro">Choose the active pipe, review the workspace state, and edit the source material that drives the campaign.</div>
+        <div class="section-grid single">
+          <details class="subpanel" open>
+            <summary>Workspace And Run</summary>
+            <div class="subpanel-body">
+              <div class="controls">
+                <div id="pipe-current" class="mono"></div>
+                <label>
+                  Switch UI To Pipe
+                  <select id="pipe-select"></select>
+                </label>
+                <div class="button-row">
+                  <button id="switch-pipe-button" type="button">Switch Pipe UI</button>
+                  <button id="merge-pipe-button" type="button">Merge Adapter And SQLite From Other Machine</button>
+                </div>
+                <div id="merge-result" class="hint mono"></div>
+                <div id="merge-status" class="hint mono"></div>
+              </div>
+              <div id="run-kv" class="kv" style="margin-top:12px;"></div>
+              <div style="margin-top:16px; padding-top:16px; border-top: 1px solid var(--line);">
+                <h3 style="margin:0 0 12px; font-size:14px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted);">Run Controls</h3>
+                <div class="controls">
+                  <label>
+                    Pipeline
+                    <select id="pipeline-select"></select>
+                  </label>
+                  <div>
+                    <div class="hint" style="margin-bottom:6px;">Recipe UI Fields</div>
+                    <div id="ui-fields" class="controls"></div>
+                  </div>
+                  <label class="checkbox-row">
+                    <input id="continuous-checkbox" type="checkbox">
+                    <span>Restart after 60 second cooldown until pipeline shutdown</span>
+                  </label>
+                  <div class="button-row">
+                    <button id="launch-button" type="button">Write Override And Run</button>
+                    <button id="kill-button" type="button">Kill Run</button>
+                  </div>
+                  <div id="launch-result" class="hint mono"></div>
+                </div>
+              </div>
+            </div>
+          </details>
 
-      <section class="panel">
-        <h2>Review Decisions</h2>
-        <div id="review-decisions-summary" class="hint mono"></div>
-        <div id="review-decisions-source" class="hint mono" style="margin-top:6px;"></div>
-        <div id="review-packet-link" class="files" style="margin-top:10px;"></div>
-        <div id="review-decisions-groups" class="review-groups" style="margin-top:12px;"></div>
-      </section>
+          <details class="subpanel" open>
+            <summary>Campaign Config</summary>
+            <div class="subpanel-body">
+              <div id="publicist-campaign-config-summary" class="hint mono"></div>
+              <div id="publicist-campaign-config-path" class="artifact-path"></div>
+              <div class="controls" style="margin-top:12px;">
+                <textarea id="publicist-campaign-config-editor" spellcheck="false"></textarea>
+                <div class="button-row">
+                  <button id="publicist-campaign-config-save-button" type="button">Save Campaign Config</button>
+                </div>
+                <div id="publicist-campaign-config-status" class="hint mono"></div>
+              </div>
+            </div>
+          </details>
 
-      <section class="panel">
-        <h2>Outreach Log</h2>
-        <div id="outreach-log-summary" class="hint mono"></div>
-        <div id="outreach-log-source" class="hint mono" style="margin-top:6px;"></div>
-        <div id="outreach-log-groups" class="research-groups" style="margin-top:12px;"></div>
-      </section>
+          <details class="subpanel" open>
+            <summary>Campaign Source Text</summary>
+            <div class="subpanel-body">
+              <div id="publicist-source-summary" class="hint mono"></div>
+              <div id="publicist-source-path" class="artifact-path"></div>
+              <div class="controls" style="margin-top:12px;">
+                <textarea id="publicist-source-editor" spellcheck="false"></textarea>
+                <div class="button-row">
+                  <button id="publicist-source-save-button" type="button">Save Source</button>
+                </div>
+                <div id="publicist-source-status" class="hint mono"></div>
+              </div>
+            </div>
+          </details>
 
-      <section class="panel" id="research-requests-panel">
-        <h2>Research Requests</h2>
-        <div id="research-requests-summary" class="hint mono"></div>
-        <div id="research-requests-source" class="hint mono" style="margin-top:6px;"></div>
-        <div id="research-requests-groups" class="research-groups" style="margin-top:12px;"></div>
-      </section>
-
-      <section class="panel">
-        <h2>Contact Discovery</h2>
-        <div id="contact-discovery-summary" class="hint mono"></div>
-        <div id="contact-discovery-source" class="hint mono" style="margin-top:6px;"></div>
-        <div id="contact-discovery-groups" class="research-groups" style="margin-top:12px;"></div>
-      </section>
-
-      <section class="panel">
-        <h2>Contact Page Results</h2>
-        <div id="contact-page-results-summary" class="hint mono"></div>
-        <div id="contact-page-results-source" class="hint mono" style="margin-top:6px;"></div>
-        <div id="contact-page-results-blocks" class="insight-blocks" style="margin-top:12px;"></div>
-      </section>
-
-      <section class="panel">
-        <h2>Pipeline Death</h2>
-        <div id="pipeline-death-box" class="death-box hidden">
-          <div id="pipeline-death-text" class="mono"></div>
-          <div class="button-row">
-            <button id="clear-pipeline-state-button" class="danger-button" type="button">Erase pipeline.json</button>
-          </div>
+          <details class="subpanel" open>
+            <summary>Audience Suggestions</summary>
+            <div class="subpanel-body">
+              <div id="audience-suggestions-summary" class="hint mono"></div>
+              <div id="audience-suggestions-source" class="artifact-path"></div>
+              <div id="audience-suggestions-groups" class="research-groups" style="margin-top:12px;"></div>
+            </div>
+          </details>
         </div>
-        <div id="pipeline-death-empty" class="hint mono">no pipeline.json death message</div>
       </section>
 
-      <section class="panel">
-        <h2>Outputs</h2>
-        <div id="out-files" class="files"></div>
-        <h2 style="margin-top:16px;">Diary Files</h2>
-        <div id="diary-files" class="files"></div>
+      <section class="panel workflow-section" id="research">
+        <h2>Research</h2>
+        <div class="section-intro">Approve research requests, review the fetched evidence under the request that produced it, and use the context to strengthen human review.</div>
+        <div class="section-grid single">
+          <details class="subpanel" open id="research-requests-panel">
+            <summary>Research Requests</summary>
+            <div class="subpanel-body">
+              <div id="research-requests-summary" class="hint mono"></div>
+              <div id="research-requests-source" class="artifact-path"></div>
+              <div id="research-requests-groups" class="research-groups" style="margin-top:12px;"></div>
+            </div>
+          </details>
+        </div>
       </section>
 
-      <section class="panel">
-        <h2>Audience Suggestions</h2>
-        <div id="audience-suggestions-summary" class="hint mono"></div>
-        <div id="audience-suggestions-source" class="hint mono" style="margin-top:6px;"></div>
-        <div id="audience-suggestions-groups" class="research-groups" style="margin-top:12px;"></div>
+      <section class="panel workflow-section" id="draft-review">
+        <h2>Draft Review</h2>
+        <div class="section-intro">Review the current outreach drafts, apply human decisions, and use research-enhanced suggestions where they exist.</div>
+        <div class="section-grid single">
+          <details class="subpanel" open>
+            <summary>Review Decisions And Drafts</summary>
+            <div class="subpanel-body">
+              <div id="review-decisions-summary" class="hint mono"></div>
+              <div id="review-decisions-source" class="artifact-path"></div>
+              <div id="review-packet-link" class="files" style="margin-top:10px;"></div>
+              <div id="review-decisions-groups" class="review-groups" style="margin-top:12px;"></div>
+            </div>
+          </details>
+
+          <details class="subpanel" id="enriched-drafts-panel">
+            <summary>Research-Enhanced Suggestions</summary>
+            <div class="subpanel-body">
+              <div id="enriched-drafts-summary" class="hint mono"></div>
+              <div id="enriched-drafts-source" class="artifact-path"></div>
+              <div id="enriched-drafts-groups" class="research-groups" style="margin-top:12px;"></div>
+            </div>
+          </details>
+        </div>
       </section>
 
-      <section class="panel">
-        <h2>Steps</h2>
-        <table class="steps">
-          <thead>
-            <tr><th>Step</th><th>Status</th><th>Updated</th></tr>
-          </thead>
-          <tbody id="steps-body"></tbody>
-        </table>
-      </section>
+      <details class="panel workflow-section system-section" id="system-tools">
+        <summary><strong>System And Debug</strong></summary>
+        <div class="section-intro" style="margin-top:12px;">Operational files and diagnostics that support the workflow but are not the primary review surface.</div>
+        <div class="section-grid single" style="margin-top:12px;">
+          <details class="subpanel">
+            <summary>Recipe And Overrides</summary>
+            <div class="subpanel-body">
+              <div class="hint" style="margin-bottom:10px;">
+                Recipe is the background. Human override stays separate. UI writes control_override. experiment.yaml is the effective next run.
+              </div>
+              <div class="yaml-grid">
+                <div class="yaml-pane">
+                  <label>
+                    Recipe Background
+                    <textarea id="recipe-viewer" class="yaml-readonly" spellcheck="false" readonly></textarea>
+                  </label>
+                </div>
+                <div class="yaml-pane">
+                  <label>
+                    Human Override
+                    <textarea id="human-override-editor" spellcheck="false"></textarea>
+                  </label>
+                  <div id="human-override-status" class="hint mono"></div>
+                </div>
+                <div class="yaml-pane">
+                  <label>
+                    UI Control Override
+                    <textarea id="control-override-viewer" class="yaml-readonly" spellcheck="false" readonly></textarea>
+                  </label>
+                  <div id="control-override-status" class="hint mono"></div>
+                </div>
+                <div class="yaml-pane">
+                  <label>
+                    Effective experiment.yaml
+                    <textarea id="experiment-viewer" class="yaml-readonly" spellcheck="false" readonly></textarea>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="subpanel" id="sqlite-insights-panel">
+            <summary>SQLite Insights</summary>
+            <div class="subpanel-body">
+              <div id="sqlite-insights-summary" class="hint mono"></div>
+              <div id="sqlite-insights-source" class="artifact-path"></div>
+              <div id="sqlite-insights-blocks" class="insight-blocks" style="margin-top:12px;"></div>
+            </div>
+          </details>
+
+          <details class="subpanel">
+            <summary>Pipeline Death</summary>
+            <div class="subpanel-body">
+              <div id="pipeline-death-box" class="death-box hidden">
+                <div id="pipeline-death-text" class="mono"></div>
+                <div class="button-row">
+                  <button id="clear-pipeline-state-button" class="danger-button" type="button">Erase pipeline.json</button>
+                </div>
+              </div>
+              <div id="pipeline-death-empty" class="hint mono">no pipeline.json death message</div>
+            </div>
+          </details>
+
+          <details class="subpanel">
+            <summary>Outputs</summary>
+            <div class="subpanel-body">
+              <div id="out-files" class="files"></div>
+              <div class="artifact-path" style="margin-top:12px;">workspace outputs and generated files</div>
+              <h2 style="margin-top:16px;">Diary Files</h2>
+              <div id="diary-files" class="files"></div>
+            </div>
+          </details>
+
+          <details class="subpanel">
+            <summary>Steps</summary>
+            <div class="subpanel-body">
+              <table class="steps">
+                <thead>
+                  <tr><th>Step</th><th>Status</th><th>Updated</th></tr>
+                </thead>
+                <tbody id="steps-body"></tbody>
+              </table>
+            </div>
+          </details>
+
+          <details class="subpanel">
+            <summary>Error Log</summary>
+            <div class="subpanel-body">
+              <pre id="latest-err"></pre>
+            </div>
+          </details>
+
+          <details class="subpanel">
+            <summary>Log Log</summary>
+            <div class="subpanel-body">
+              <pre id="latest-log"></pre>
+            </div>
+          </details>
+        </div>
+      </details>
+        </div>
+        </details>
       </div>
     </div>
   </div>
@@ -771,6 +970,7 @@
     let publicistCampaignConfigDirty = false;
     let audienceSuggestionsInitialized = false;
     let audienceSuggestionSaveState = {};
+    let passiveRefreshTimer = null;
 
     function uiEditorHasFocus() {
       const active = document.activeElement;
@@ -810,6 +1010,21 @@
 
     function hasDirtyContactDiscoveryEdits() {
       return Object.values(contactDiscoveryEdits).some((entry) => entry?.dirty === true || entry?.saving === true);
+    }
+
+    function isTerminalRunStatus(status) {
+      return ['done', 'failed', 'shutdown', 'skipped'].includes(String(status || ''));
+    }
+
+    function ensurePassiveRefreshTimer() {
+      if (passiveRefreshTimer) return;
+      passiveRefreshTimer = setInterval(() => refresh().catch(console.error), 2000);
+    }
+
+    function stopPassiveRefreshTimer() {
+      if (!passiveRefreshTimer) return;
+      clearInterval(passiveRefreshTimer);
+      passiveRefreshTimer = null;
     }
 
     function renderPublicistSource(sourceDoc) {
@@ -885,8 +1100,8 @@
         const disabled = saveState.saving === true || isConfigured ? 'disabled' : '';
         const status = escapeHtml(saveState.status || (isConfigured ? 'already in campaign config' : ''));
         return `
-          <div class="research-entry">
-            <div class="title">${name}</div>
+          <details class="research-entry">
+            <summary>${name}</summary>
             <div class="review-meta">${description}</div>
             <div class="review-notes">${rationale}</div>
             <div class="review-meta">example_targets: ${targets}</div>
@@ -894,7 +1109,7 @@
               <button type="button" class="audience-add-button" data-audience-name="${name}" ${disabled}>Add to Campaign Config</button>
             </div>
             <div class="review-save-status mono" data-audience-name="${name}">${status}</div>
-          </div>
+          </details>
         `;
       }).join('') : '<div class="hint">none</div>';
 
@@ -1168,6 +1383,96 @@
         .replace(/'/g, '&#39;');
     }
 
+    function buildResearchResultsIndex(resultsDoc) {
+      const byRequestId = {};
+      const results = Array.isArray(resultsDoc?.results) ? resultsDoc.results : [];
+      const skipped = Array.isArray(resultsDoc?.skipped) ? resultsDoc.skipped : [];
+      for (const row of results) {
+        const requestId = String(row?.request_id || '').trim();
+        if (!requestId) continue;
+        if (!byRequestId[requestId]) byRequestId[requestId] = { results: [], skipped: [] };
+        byRequestId[requestId].results.push(row);
+      }
+      for (const row of skipped) {
+        const requestId = String(row?.request_id || '').trim();
+        if (!requestId) continue;
+        if (!byRequestId[requestId]) byRequestId[requestId] = { results: [], skipped: [] };
+        byRequestId[requestId].skipped.push(row);
+      }
+      return byRequestId;
+    }
+
+    function buildEnrichedDraftsIndexByRequest(enrichedDoc) {
+      const index = {};
+      const rows = Array.isArray(enrichedDoc?.enriched_drafts) ? enrichedDoc.enriched_drafts : [];
+      for (const row of rows) {
+        const requestIds = Array.isArray(row?.matched_request_ids) ? row.matched_request_ids : [];
+        for (const requestId of requestIds) {
+          const key = String(requestId || '').trim();
+          if (!key) continue;
+          if (!index[key]) index[key] = [];
+          index[key].push(row);
+        }
+      }
+      return index;
+    }
+
+    function renderRequestEvidenceBlock(bundle) {
+      const results = Array.isArray(bundle?.results) ? bundle.results : [];
+      const skipped = Array.isArray(bundle?.skipped) ? bundle.skipped : [];
+      if (!results.length && !skipped.length) {
+        return `<div class="hint">No fetched evidence yet for this request.</div>`;
+      }
+      return `
+        <div class="compact-list">
+          <details class="subpanel" ${results.length ? 'open' : ''}>
+            <summary>Fetched Results (${results.length})</summary>
+            <div class="subpanel-body">
+              ${results.length ? results.map((row) => `
+                <div class="compact-row">
+                  <div class="mono">${escapeHtml(row.url || '')}</div>
+                  <div class="review-meta">status_code: ${escapeHtml(String(row.status_code ?? 'n/a'))}  fetched_at: ${escapeHtml(formatLocalTime(row.fetched_at || ''))}</div>
+                  <div>${escapeHtml(row.title || '')}</div>
+                  <div class="review-notes">${escapeHtml(row.short_text_excerpt || '')}</div>
+                  <div class="mono">errors: ${escapeHtml((row.errors || []).join(' | ') || 'none')}</div>
+                </div>
+              `).join('') : '<div class="hint">none</div>'}
+            </div>
+          </details>
+          <details class="subpanel">
+            <summary>Skipped (${skipped.length})</summary>
+            <div class="subpanel-body">
+              ${skipped.length ? skipped.map((row) => `
+                <div class="compact-row">
+                  <div class="mono">reason: ${escapeHtml(row.reason || '')}</div>
+                  <div class="mono">detail: ${escapeHtml(Array.isArray(row.detail) ? row.detail.join(' | ') : (row.detail || ''))}</div>
+                </div>
+              `).join('') : '<div class="hint">none</div>'}
+            </div>
+          </details>
+        </div>
+      `;
+    }
+
+    function renderEnrichedSuggestionsBlock(rows) {
+      const entries = Array.isArray(rows) ? rows : [];
+      if (!entries.length) {
+        return `<div class="hint">No draft suggestions are currently linked to this request.</div>`;
+      }
+      return `
+        <div class="compact-list">
+          ${entries.map((row) => `
+            <div class="compact-row">
+              <div><strong>${escapeHtml(row.draft_id || '')}</strong></div>
+              <div class="review-meta">${escapeHtml(row.audience_label || '')} / ${escapeHtml(row.organization || '')}</div>
+              <div class="review-meta">matched_result_count: ${escapeHtml(String(row.matched_result_count ?? 0))}</div>
+              <div class="review-notes">${escapeHtml((row.suggested_improvements || []).join(' ')) || 'No specific suggestions yet.'}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
     function renderReviewDecisions(review, enrichedPayload) {
       const summary = byId('review-decisions-summary');
       const source = byId('review-decisions-source');
@@ -1260,8 +1565,8 @@
               const draftSaveStatus = escapeHtml(draftEditState.status || '');
               const draftSaveDisabled = draftEditState.saving === true ? 'disabled' : '';
               return `
-              <div class="review-entry">
-                <div class="title">${draftId}</div>
+              <details class="review-entry">
+                <summary>${draftId}</summary>
                 <div class="review-meta">${contactName} / ${organization}</div>
                 <div class="review-meta">decision: ${decision}  approved_for_send: ${approvedForSend}</div>
                 <div class="review-editor" data-draft-id="${draftId}">
@@ -1307,7 +1612,7 @@
                     </div>
                   </details>
                 </div>
-              </div>
+              </details>
             `;
             }).join('')
           : `<div class="hint">none</div>`;
@@ -1485,11 +1790,14 @@
       const summary = byId('sqlite-insights-summary');
       const source = byId('sqlite-insights-source');
       const blocks = byId('sqlite-insights-blocks');
+      const panel = byId('sqlite-insights-panel');
       const meta = insights?.summary || {};
       const countsByAudience = insights?.counts_by_audience || [];
       const pendingOutreach = insights?.pending_outreach || [];
       const emptyAudiences = insights?.empty_audiences || [];
       const recentActivity = insights?.recent_activity || [];
+
+      if (!summary || !source || !blocks) return;
 
       summary.textContent = [
         `db_available: ${meta.db_available === true ? 'true' : 'false'}`,
@@ -1506,6 +1814,7 @@
         `init: ${insights?.sqlite_init_report_path || ''}`,
         `write: ${insights?.sqlite_write_report_path || ''}`
       ].filter(Boolean).join('  ');
+      if (panel) panel.open = countsByAudience.length > 0 || pendingOutreach.length > 0 || emptyAudiences.length > 0 || recentActivity.length > 0;
 
       const renderRows = (rows, fn) => rows.length
         ? rows.map((row) => `<div class="insight-row">${fn(row)}</div>`).join('')
@@ -1549,6 +1858,7 @@
       const summary = byId('outreach-log-summary');
       const source = byId('outreach-log-source');
       const groupsRoot = byId('outreach-log-groups');
+      if (!summary || !source || !groupsRoot) return;
       const groups = doc?.groups || {};
       const meta = doc?.summary || {};
 
@@ -1719,12 +2029,14 @@
       });
     }
 
-    function renderResearchRequests(research) {
+    function renderResearchRequests(research, resultsDoc, enrichedDoc) {
       const summary = byId('research-requests-summary');
       const source = byId('research-requests-source');
       const groupsTarget = byId('research-requests-groups');
       const counts = research?.counts || {};
       const groups = research?.groups || {};
+      const resultsIndex = buildResearchResultsIndex(resultsDoc);
+      const enrichedIndex = buildEnrichedDraftsIndexByRequest(enrichedDoc);
 
       summary.textContent = [
         `planned_only: ${counts.planned_only ?? 0}`,
@@ -1773,9 +2085,11 @@
               const statusText = escapeHtml(entry.status || '');
               const saveStatus = escapeHtml(currentState.status || '');
               const saveDisabled = currentState.saving === true ? 'disabled' : '';
+              const bundle = resultsIndex[entry.request_id || ''] || { results: [], skipped: [] };
+              const matchedSuggestions = enrichedIndex[entry.request_id || ''] || [];
               return `
-                <div class="research-entry" id="research-request-${requestId}">
-                  <div class="title">${requestId}</div>
+                <details class="research-entry" id="research-request-${requestId}">
+                  <summary>${requestId}</summary>
                   <div class="review-meta">${audience} / ${organization} / ${contactName}</div>
                   <div class="review-meta">status: ${statusText}</div>
                   <div class="review-notes">${researchGoal}</div>
@@ -1792,7 +2106,19 @@
                     </div>
                     <div class="review-save-status mono" data-request-id="${requestId}">${saveStatus}</div>
                   </div>
-                </div>
+                  <details class="subpanel" style="margin-top:12px;">
+                    <summary>Research Results For This Request</summary>
+                    <div class="subpanel-body">
+                      ${renderRequestEvidenceBlock(bundle)}
+                    </div>
+                  </details>
+                  <details class="subpanel" style="margin-top:12px;">
+                    <summary>Research-Enhanced Draft Suggestions</summary>
+                    <div class="subpanel-body">
+                      ${renderEnrichedSuggestionsBlock(matchedSuggestions)}
+                    </div>
+                  </details>
+                </details>
               `;
             }).join('')
           : `<div class="hint">none</div>`;
@@ -1916,6 +2242,7 @@
       const summary = byId('research-results-summary');
       const source = byId('research-results-source');
       const blocks = byId('research-results-blocks');
+      if (!summary || !source || !blocks) return;
       const summaryMeta = resultsDoc?.summary || {};
       const results = resultsDoc?.results || [];
       const skipped = resultsDoc?.skipped || [];
@@ -1967,10 +2294,140 @@
       `;
     }
 
+    function renderQualifiedTargets(doc) {
+      const summary = byId('qualified-targets-summary');
+      const source = byId('qualified-targets-source');
+      const groupsRoot = byId('qualified-targets-groups');
+      const panel = byId('qualified-targets-panel');
+      if (!summary || !source || !groupsRoot || !panel) return;
+      const rows = Array.isArray(doc?.qualified_targets) ? doc.qualified_targets : [];
+      const groups = doc?.groups || {};
+      const byAudience = doc?.summary?.by_audience || {};
+      summary.textContent = `total_qualified_targets: ${doc?.summary?.total_qualified_targets ?? rows.length}`;
+      source.textContent = [`workspace: ${doc?.workspace || ''}`, `qualified: ${doc?.path || ''}`].filter(Boolean).join('  ');
+      panel.open = rows.length > 0;
+      const audienceNames = Object.keys(groups).sort();
+      groupsRoot.innerHTML = audienceNames.length ? audienceNames.map((audience) => `
+        <div class="research-group">
+          <h3>${escapeHtml(audience)}</h3>
+          <div class="hint mono">count: ${escapeHtml(String(byAudience[audience] ?? groups[audience].length))}</div>
+          ${(groups[audience] || []).map((row) => `
+            <details class="research-entry">
+              <summary>${escapeHtml(row.organization_name || row.organization || '')}</summary>
+              <div class="mono">${escapeHtml(row.website || '')} / ${escapeHtml(row.target_type || '')}</div>
+              <div class="review-notes">${escapeHtml(row.relevance_reason || '')}</div>
+            </details>
+          `).join('')}
+        </div>
+      `).join('') : '<div class="hint">No approved targets yet.</div>';
+    }
+
+    function renderEnrichedDraftsPanel(doc) {
+      const summary = byId('enriched-drafts-summary');
+      const source = byId('enriched-drafts-source');
+      const groupsRoot = byId('enriched-drafts-groups');
+      const panel = byId('enriched-drafts-panel');
+      if (!summary || !source || !groupsRoot || !panel) return;
+      const rows = Array.isArray(doc?.enriched_drafts) ? doc.enriched_drafts.filter((row) => (row?.matched_result_count ?? 0) > 0 || (row?.matched_request_ids || []).length > 0) : [];
+      summary.textContent = `drafts_with_research: ${doc?.summary?.drafts_with_research ?? 0}  fetched_result_count: ${doc?.summary?.fetched_result_count ?? 0}`;
+      source.textContent = [`workspace: ${doc?.workspace || ''}`, `enriched: ${doc?.path || ''}`].filter(Boolean).join('  ');
+      panel.open = rows.length > 0;
+      groupsRoot.innerHTML = rows.length ? rows.map((row) => `
+        <details class="research-entry">
+          <summary>${escapeHtml(row.draft_id || '')}</summary>
+          <div class="review-meta">${escapeHtml(row.audience_label || '')} / ${escapeHtml(row.organization || '')}</div>
+          <div class="review-meta">matched_request_ids: ${escapeHtml((row.matched_request_ids || []).join(' | ') || 'none')}</div>
+          <div class="review-notes">${escapeHtml((row.suggested_improvements || []).join(' ')) || 'No specific suggestions yet.'}</div>
+        </details>
+      `).join('') : '<div class="hint">No research-linked draft suggestions yet.</div>';
+    }
+
+    function renderContactLedger(doc) {
+      const summary = byId('contact-ledger-summary');
+      const source = byId('contact-ledger-source');
+      const groupsRoot = byId('contact-ledger-groups');
+      const panel = byId('contact-ledger-panel');
+      if (!summary || !source || !groupsRoot || !panel) return;
+      const entries = Array.isArray(doc?.entries) ? doc.entries : [];
+      const groups = doc?.groups || {};
+      summary.textContent = `ledger_count: ${doc?.summary?.ledger_count ?? entries.length}  qualified_target_entries: ${doc?.summary?.qualified_target_entries ?? 0}`;
+      source.textContent = [`workspace: ${doc?.workspace || ''}`, `ledger: ${doc?.path || ''}`].filter(Boolean).join('  ');
+      panel.open = entries.length > 0;
+      const formatPreferredMethod = (row) => {
+        const method = row?.preferred_contact_method || {};
+        const type = method.type || 'none';
+        const value = method.value || '';
+        const source = method.source || 'none';
+        const confidence = method.confidence || 'none';
+        const reason = method.reason || '';
+        const main = value ? `${type}: ${value}` : type;
+        const meta = `source=${source}  confidence=${confidence}`;
+        return reason ? `${main}  ${meta}  reason=${reason}` : `${main}  ${meta}`;
+      };
+      const audienceNames = Object.keys(groups).sort();
+      groupsRoot.innerHTML = audienceNames.length ? audienceNames.map((audience) => `
+        <div class="research-group">
+          <h3>${escapeHtml(audience)}</h3>
+          ${(groups[audience] || []).map((row) => `
+            <details class="research-entry">
+              <summary>${escapeHtml(row.organization || '')}</summary>
+              <div class="mono">${escapeHtml(row.contact_name || '')} / ${escapeHtml(row.contact_channel || '')}</div>
+              <div class="review-meta">status: ${escapeHtml(row.status || '')}  next_action: ${escapeHtml(row.next_action || '')}</div>
+              <div class="mono">preferred: ${escapeHtml(formatPreferredMethod(row))}</div>
+              <div class="review-notes">${escapeHtml(row.rationale || row.contact_discovery_notes || '')}</div>
+            </details>
+          `).join('')}
+        </div>
+      `).join('') : '<div class="hint">No contact ledger entries yet.</div>';
+    }
+
+    function renderNextActions(doc) {
+      const summary = byId('next-actions-summary');
+      const source = byId('next-actions-source');
+      const groupsRoot = byId('next-actions-groups');
+      const panel = byId('next-actions-panel');
+      if (!summary || !source || !groupsRoot || !panel) return;
+      const followUp = Array.isArray(doc?.follow_up_contacts) ? doc.follow_up_contacts : [];
+      const review = Array.isArray(doc?.drafts_needing_review) ? doc.drafts_needing_review : [];
+      const expand = Array.isArray(doc?.audiences_to_expand) ? doc.audiences_to_expand : [];
+      const stale = Array.isArray(doc?.stale_items) ? doc.stale_items : [];
+      summary.textContent = `drafts_needing_review: ${doc?.summary?.drafts_needing_review_count ?? review.length}  follow_up_contacts: ${doc?.summary?.follow_up_contacts_count ?? followUp.length}`;
+      source.textContent = [`workspace: ${doc?.workspace || ''}`, `next_actions: ${doc?.path || ''}`].filter(Boolean).join('  ');
+      panel.open = followUp.length > 0 || review.length > 0 || expand.length > 0 || stale.length > 0;
+      groupsRoot.innerHTML = `
+        <details class="subpanel" ${review.length ? 'open' : ''}>
+          <summary>Drafts Needing Review (${review.length})</summary>
+          <div class="subpanel-body">
+            ${review.length ? review.map((row) => `<div class="compact-row"><strong>${escapeHtml(row.draft_id || '')}</strong><div class="review-meta">${escapeHtml(row.organization || '')}</div><div>${escapeHtml(row.recommendation || '')}</div></div>`).join('') : '<div class="hint">none</div>'}
+          </div>
+        </details>
+        <details class="subpanel">
+          <summary>Follow Up Contacts (${followUp.length})</summary>
+          <div class="subpanel-body">
+            ${followUp.length ? followUp.map((row) => `<div class="compact-row"><strong>${escapeHtml(row.contact_name || row.organization || '')}</strong><div>${escapeHtml(row.recommendation || '')}</div></div>`).join('') : '<div class="hint">none</div>'}
+          </div>
+        </details>
+        <details class="subpanel">
+          <summary>Audiences To Expand (${expand.length})</summary>
+          <div class="subpanel-body">
+            ${expand.length ? expand.map((row) => `<div class="compact-row">${escapeHtml(JSON.stringify(row))}</div>`).join('') : '<div class="hint">none</div>'}
+          </div>
+        </details>
+        <details class="subpanel">
+          <summary>Stale Items (${stale.length})</summary>
+          <div class="subpanel-body">
+            ${stale.length ? stale.map((row) => `<div class="compact-row">${escapeHtml(JSON.stringify(row))}</div>`).join('') : '<div class="hint">none</div>'}
+          </div>
+        </details>
+      `;
+    }
+
     function renderTargetCandidates(doc) {
       const summary = byId('target-candidates-summary');
       const source = byId('target-candidates-source');
       const groupsRoot = byId('target-candidates-groups');
+      if (!summary || !source || !groupsRoot) return;
+      const panel = groupsRoot?.closest('details');
       const groups = doc?.groups || {};
       const summaryMeta = doc?.summary || {};
       const byAudience = summaryMeta.by_audience || {};
@@ -1995,14 +2452,15 @@
       if ((reviewEditorHasFocus() || hasDirtyTargetCandidateEdits()) && targetCandidatesInitialized) {
         return;
       }
+      if (panel) panel.open = (doc?.target_candidates || []).length > 0;
 
       const audienceNames = Object.keys(groups).sort();
       groupsRoot.innerHTML = audienceNames.length
         ? audienceNames.map((audience) => {
             const rows = Array.isArray(groups[audience]) ? groups[audience] : [];
             const rendered = rows.map((row) => `
-              <div class="research-entry">
-                <div><strong>${escapeHtml(row.organization_name || '')}</strong></div>
+              <details class="research-entry">
+                <summary>${escapeHtml(row.organization_name || '')}</summary>
                 <div class="mono">candidate_id: ${escapeHtml(row.candidate_id || '')}</div>
                 <div class="mono">website: ${escapeHtml(row.website || '')}  type: ${escapeHtml(row.target_type || '')}  confidence: ${escapeHtml(row.confidence || '')}</div>
                 <div class="mono">request: ${escapeHtml(row.source_request_id || '')}  extracted_from: ${escapeHtml(row.extracted_from || '')}</div>
@@ -2017,7 +2475,7 @@
                   </div>
                   <div class="review-save-status mono" data-candidate-id="${escapeHtml(row.candidate_id || '')}">${escapeHtml(targetCandidateEdits[row.candidate_id || '']?.status || `status: ${row.review_status || 'pending_review'}`)}</div>
                 </div>
-              </div>
+              </details>
             `).join('');
             return `
               <div class="research-group">
@@ -2109,6 +2567,8 @@
       const summary = byId('contact-discovery-summary');
       const source = byId('contact-discovery-source');
       const groupsRoot = byId('contact-discovery-groups');
+      if (!summary || !source || !groupsRoot) return;
+      const panel = groupsRoot?.closest('details');
       const requests = Array.isArray(doc?.contact_discovery_requests) ? doc.contact_discovery_requests : [];
       const counts = doc?.counts || {};
 
@@ -2128,6 +2588,7 @@
       if ((reviewEditorHasFocus() || hasDirtyContactDiscoveryEdits()) && contactDiscoveryInitialized) {
         return;
       }
+      if (panel) panel.open = requests.length > 0;
 
       groupsRoot.innerHTML = requests.length
         ? requests.map((request) => {
@@ -2141,8 +2602,8 @@
                   const statusText = escapeHtml(row.review_status || 'planned_only');
                   const saveStatus = escapeHtml(current.status || `status: ${row.review_status || 'planned_only'}`);
                   return `
-                    <div class="research-entry">
-                      <div class="mono">${escapeHtml(row.url || '')}</div>
+                    <details class="research-entry">
+                      <summary>${escapeHtml(row.url || '')}</summary>
                       <div class="review-meta">status: ${statusText}</div>
                       <div class="research-editor" data-contact-discovery-key="${escapeHtml(editKey)}">
                         <textarea class="contact-discovery-notes-input" data-request-id="${escapeHtml(requestId)}" data-url="${escapeHtml(row.url || '')}" placeholder="reviewer notes">${notesValue}</textarea>
@@ -2153,7 +2614,7 @@
                         </div>
                         <div class="review-save-status mono" data-contact-discovery-key="${escapeHtml(editKey)}">${saveStatus}</div>
                       </div>
-                    </div>
+                    </details>
                   `;
                 }).join('')
               : '<div class="hint">none</div>';
@@ -2251,6 +2712,8 @@
       const summary = byId('contact-page-results-summary');
       const source = byId('contact-page-results-source');
       const blocks = byId('contact-page-results-blocks');
+      const panel = byId('contact-page-results-panel');
+      if (!summary || !source || !blocks) return;
       const summaryMeta = doc?.summary || {};
       const results = Array.isArray(doc?.results) ? doc.results : [];
       const skipped = Array.isArray(doc?.skipped) ? doc.skipped : [];
@@ -2267,6 +2730,7 @@
         `requests: ${doc?.contact_discovery_requests_path || ''}`,
         `packet: ${doc?.review_packet_path || ''}`
       ].filter(Boolean).join('  ');
+      if (panel) panel.open = results.length > 0 || skipped.length > 0;
 
       const renderRows = (rows, fn) => rows.length
         ? rows.map((row) => `<div class="insight-row">${fn(row)}</div>`).join('')
@@ -2278,12 +2742,14 @@
           ${renderRows(results, (row) => `
             <div><strong>${escapeHtml(row.organization_name || '')}</strong></div>
             <div class="mono">${escapeHtml(row.url || '')}</div>
-            <div class="mono">status_code: ${escapeHtml(String(row.status_code ?? 'n/a'))}  fetched_at: ${escapeHtml(formatLocalTime(row.fetched_at || ''))}</div>
+            <div class="mono">page_status: ${escapeHtml(row.page_status || 'ok')}  status_code: ${escapeHtml(String(row.status_code ?? 'n/a'))}  fetched_at: ${escapeHtml(formatLocalTime(row.fetched_at || ''))}</div>
             <div>${escapeHtml(row.page_title || '')}</div>
             <div class="review-notes">${escapeHtml(row.clean_text_excerpt || '')}</div>
             <div class="mono">emails: ${escapeHtml((row.found_emails || []).join(' | ') || 'none')}</div>
-            <div class="mono">forms: ${escapeHtml((row.found_contact_forms || []).map((item) => `${item.method || 'GET'} ${item.url || ''}`).join(' | ') || 'none')}</div>
+            <div class="mono">forms: ${escapeHtml((row.found_contact_forms || []).map((item) => `${item.form_type || 'contact'} ${item.method || 'GET'} ${item.url || ''}`).join(' | ') || 'none')}</div>
+            <div class="mono">rejected_forms: ${escapeHtml((row.rejected_forms || []).map((item) => `${item.form_type || 'unknown'} ${item.method || 'GET'} ${item.url || ''} reason=${item.reason || 'unknown'}`).join(' | ') || 'none')}</div>
             <div class="mono">social: ${escapeHtml((row.found_social_links || []).join(' | ') || 'none')}</div>
+            <div class="mono">warnings: ${escapeHtml((row.warnings || []).join(' | ') || 'none')}</div>
             <div class="mono">errors: ${escapeHtml((row.errors || []).join(' | ') || 'none')}</div>
           `)}
         </div>
@@ -2296,6 +2762,345 @@
           `)}
         </div>
       `;
+    }
+
+    function renderContactFolders(doc) {
+      const summary = byId('contact-folders-summary');
+      const source = byId('contact-folders-source');
+      const list = byId('contact-folders-list');
+      if (!summary || !source || !list) return;
+      const folders = Array.isArray(doc?.folders) ? doc.folders : [];
+      const paths = doc?.artifact_paths || {};
+      const textOrNA = (value) => {
+        const text = String(value ?? '').trim();
+        return text.length ? text : 'not yet available';
+      };
+      const renderMonoList = (rows, formatter) => {
+        if (!rows || !rows.length) return '<div class="hint">not yet available</div>';
+        return rows.map((row) => `<div class="compact-row mono">${formatter(row)}</div>`).join('');
+      };
+
+      summary.textContent = `folder_count: ${doc?.summary?.folder_count ?? folders.length}`;
+      source.textContent = [
+        `workspace: ${doc?.workspace || ''}`,
+        `ledger: ${paths.contact_ledger || ''}`,
+        `targets: ${paths.target_candidates || ''}`,
+        `drafts: ${paths.message_drafts || ''}`,
+        `outreach: ${paths.outreach_log || ''}`
+      ].filter(Boolean).join('  ');
+
+      list.innerHTML = folders.length ? folders.map((folder) => {
+        const key = escapeHtml(folder.key || '');
+        const identity = folder.identity || {};
+        const research = folder.research || {};
+        const targetReview = folder.target_review || {};
+        const contactDiscovery = folder.contact_discovery || {};
+        const draft = folder.draft || {};
+        const outreach = folder.outreach || {};
+        const header = folder.header || {};
+        const candidate = targetReview.candidate || null;
+        const qualified = targetReview.qualified_target || null;
+        const reviewDecision = draft.review_decision || null;
+        const draftDoc = draft.draft || null;
+        const outreachEntry = outreach.entry || null;
+        const preferred = contactDiscovery.preferred_contact_method || null;
+        return `
+          <details class="folder-card">
+            <summary>
+              <div>${escapeHtml(textOrNA(header.organization))}</div>
+              <div class="folder-meta">
+                <span class="folder-pill">${escapeHtml(textOrNA(header.audience))}</span>
+                <span class="folder-pill">target: ${escapeHtml(textOrNA(header.target_status))}</span>
+                <span class="folder-pill">preferred: ${escapeHtml(textOrNA(header.preferred_contact_method))}</span>
+                <span class="folder-pill">draft: ${escapeHtml(textOrNA(header.draft_review_status))}</span>
+                <span class="folder-pill">outreach: ${escapeHtml(textOrNA(header.outreach_status))}</span>
+              </div>
+            </summary>
+            <div class="folder-body">
+              <details class="folder-section" open>
+                <summary>Identity</summary>
+                <div class="folder-section-body">
+                  <div class="folder-kv">
+                    <div class="k">organization</div><div>${escapeHtml(textOrNA(identity.organization))}</div>
+                    <div class="k">audience</div><div>${escapeHtml(textOrNA(identity.audience))}</div>
+                    <div class="k">website</div><div class="mono">${escapeHtml(textOrNA(identity.website))}</div>
+                    <div class="k">target_type</div><div>${escapeHtml(textOrNA(identity.target_type))}</div>
+                    <div class="k">status</div><div>${escapeHtml(textOrNA(identity.status))}</div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="folder-section">
+                <summary>Research</summary>
+                <div class="folder-section-body">
+                  <div><strong>Requests</strong></div>
+                  ${renderMonoList(research.requests || [], (row) => `${row.request_id || 'unknown'} | ${row.status || 'not yet available'} | ${row.research_goal || 'not yet available'}`)}
+                  <div><strong>Results</strong></div>
+                  ${renderMonoList(research.results || [], (row) => `${row.request_id || 'unknown'} | ${row.url || 'not yet available'} | ${row.title || 'not yet available'}`)}
+                  <div><strong>Cleaned Excerpts</strong></div>
+                  ${(research.cleaned_excerpts || []).length
+                    ? (research.cleaned_excerpts || []).map((row) => `<div class="compact-row">${escapeHtml(row)}</div>`).join('')
+                    : '<div class="hint">not yet available</div>'}
+                </div>
+              </details>
+
+              <details class="folder-section">
+                <summary>Target Review</summary>
+                <div class="folder-section-body">
+                  <div class="folder-kv">
+                    <div class="k">candidate review_status</div><div>${escapeHtml(textOrNA(candidate?.review_status))}</div>
+                    <div class="k">reviewer_notes</div><div>${escapeHtml(textOrNA(candidate?.reviewer_notes))}</div>
+                    <div class="k">qualified target</div><div>${escapeHtml(qualified ? 'present' : 'not yet available')}</div>
+                  </div>
+                  ${candidate ? `
+                    <textarea class="target-candidate-notes-input" data-candidate-id="${escapeHtml(candidate.candidate_id || '')}" placeholder="reviewer notes">${escapeHtml(candidate.reviewer_notes || '')}</textarea>
+                    <div class="review-actions">
+                      <button type="button" class="folder-target-save-button" data-candidate-id="${escapeHtml(candidate.candidate_id || '')}" data-review-status="approved">Approve Target</button>
+                      <button type="button" class="folder-target-save-button" data-candidate-id="${escapeHtml(candidate.candidate_id || '')}" data-review-status="rejected">Reject Target</button>
+                      <button type="button" class="folder-target-save-button" data-candidate-id="${escapeHtml(candidate.candidate_id || '')}" data-review-status="maybe_later">Maybe Later</button>
+                      <button type="button" class="folder-target-delete-button danger-button" data-candidate-id="${escapeHtml(candidate.candidate_id || '')}">Delete Target</button>
+                    </div>
+                    <div class="review-save-status mono" data-folder-target-status="${escapeHtml(candidate.candidate_id || '')}"></div>
+                  ` : '<div class="hint">not yet available</div>'}
+                </div>
+              </details>
+
+              <details class="folder-section">
+                <summary>Contact Discovery</summary>
+                <div class="folder-section-body">
+                  <div class="folder-kv">
+                    <div class="k">preferred_contact_method</div>
+                    <div>${escapeHtml(preferred ? `${preferred.type || 'none'} | ${preferred.value || 'not yet available'} | ${preferred.reason || ''}` : 'not yet available')}</div>
+                  </div>
+                  <div><strong>Proposed URLs</strong></div>
+                  ${(contactDiscovery.proposed_urls || []).length ? (contactDiscovery.proposed_urls || []).map((row) => `
+                    <details class="research-entry">
+                      <summary>${escapeHtml(row.url || 'not yet available')}</summary>
+                      <div class="review-meta">status: ${escapeHtml(textOrNA(row.review_status))}</div>
+                      <textarea class="contact-discovery-notes-input" data-request-id="${escapeHtml(contactDiscovery.request_id || '')}" data-url="${escapeHtml(row.url || '')}" placeholder="reviewer notes">${escapeHtml(row.reviewer_notes || '')}</textarea>
+                      <div class="review-actions">
+                        <button type="button" class="folder-contact-save-button" data-request-id="${escapeHtml(contactDiscovery.request_id || '')}" data-url="${escapeHtml(row.url || '')}" data-review-status="approved">Approve URL</button>
+                        <button type="button" class="folder-contact-save-button" data-request-id="${escapeHtml(contactDiscovery.request_id || '')}" data-url="${escapeHtml(row.url || '')}" data-review-status="rejected">Reject URL</button>
+                        <button type="button" class="folder-contact-save-button" data-request-id="${escapeHtml(contactDiscovery.request_id || '')}" data-url="${escapeHtml(row.url || '')}" data-review-status="planned_only">Pending</button>
+                      </div>
+                      <div class="review-save-status mono" data-folder-contact-status="${escapeHtml(`${contactDiscovery.request_id || ''}::${row.url || ''}`)}"></div>
+                    </details>
+                  `).join('') : '<div class="hint">not yet available</div>'}
+                  <div><strong>Page Results</strong></div>
+                  ${renderMonoList(contactDiscovery.page_results || [], (row) => `${row.url || 'not yet available'} | ${row.page_status || 'not yet available'} | emails=${(row.found_emails || []).join(' | ') || 'none'} | forms=${(row.found_contact_forms || []).map((item) => item.url || '').join(' | ') || 'none'} | social=${(row.found_social_links || []).join(' | ') || 'none'}`)}
+                  <div><strong>Rejected Forms</strong></div>
+                  ${renderMonoList(contactDiscovery.rejected_forms || [], (row) => `${row.url || 'not yet available'} | ${row.form_type || 'unknown'} | ${row.reason || 'unknown'}`)}
+                </div>
+              </details>
+
+              <details class="folder-section">
+                <summary>Draft</summary>
+                <div class="folder-section-body">
+                  <div class="folder-kv">
+                    <div class="k">draft_id</div><div>${escapeHtml(textOrNA(draft.draft_id))}</div>
+                    <div class="k">review decision</div><div>${escapeHtml(textOrNA(reviewDecision?.decision))}</div>
+                  </div>
+                  ${draftDoc ? `
+                    <input type="text" class="draft-subject-input" data-draft-id="${escapeHtml(draftDoc.draft_id || '')}" value="${escapeHtml(draftDoc.subject || '')}" placeholder="subject">
+                    <textarea class="draft-body-input" data-draft-id="${escapeHtml(draftDoc.draft_id || '')}" placeholder="email body">${escapeHtml(draftDoc.email_body || '')}</textarea>
+                    <textarea class="review-notes-input" data-draft-id="${escapeHtml(draftDoc.draft_id || '')}" placeholder="reviewer notes">${escapeHtml(reviewDecision?.reviewer_notes || '')}</textarea>
+                    <div class="review-actions">
+                      <button type="button" class="folder-draft-save-button" data-draft-id="${escapeHtml(draftDoc.draft_id || '')}">Save Draft</button>
+                      <button type="button" class="folder-review-save-button" data-draft-id="${escapeHtml(draftDoc.draft_id || '')}" data-decision="approved">Approve</button>
+                      <button type="button" class="folder-review-save-button" data-draft-id="${escapeHtml(draftDoc.draft_id || '')}" data-decision="rejected">Reject</button>
+                      <button type="button" class="folder-review-save-button" data-draft-id="${escapeHtml(draftDoc.draft_id || '')}" data-decision="revise">Revise</button>
+                      <button type="button" class="folder-review-save-button" data-draft-id="${escapeHtml(draftDoc.draft_id || '')}" data-decision="pending_review">Pending</button>
+                    </div>
+                    <div class="review-save-status mono" data-folder-draft-status="${escapeHtml(draftDoc.draft_id || '')}"></div>
+                    <div class="review-save-status mono" data-folder-review-status="${escapeHtml(draftDoc.draft_id || '')}"></div>
+                    <div><strong>Research-Enhanced Suggestions</strong></div>
+                    ${(draft.enriched?.suggested_improvements || []).length
+                      ? (draft.enriched.suggested_improvements || []).map((item) => `<div class="compact-row">${escapeHtml(item)}</div>`).join('')
+                      : '<div class="hint">not yet available</div>'}
+                  ` : '<div class="hint">not yet available</div>'}
+                </div>
+              </details>
+
+              <details class="folder-section">
+                <summary>Outreach</summary>
+                <div class="folder-section-body">
+                  ${outreachEntry ? `
+                    <label>Status
+                      <select class="outreach-log-select" data-draft-id="${escapeHtml(outreachEntry.draft_id || '')}">
+                        ${['not_sent', 'sent_manually', 'replied', 'follow_up_needed', 'closed'].map((value) => `<option value="${value}" ${value === (outreachEntry.status || 'not_sent') ? 'selected' : ''}>${value}</option>`).join('')}
+                      </select>
+                    </label>
+                    <input type="text" class="outreach-log-input" data-draft-id="${escapeHtml(outreachEntry.draft_id || '')}" data-field="sent_manually_at" value="${escapeHtml(outreachEntry.sent_manually_at || '')}" placeholder="sent_manually_at">
+                    <input type="text" class="outreach-log-input" data-draft-id="${escapeHtml(outreachEntry.draft_id || '')}" data-field="response_status" value="${escapeHtml(outreachEntry.response_status || '')}" placeholder="response_status">
+                    <input type="text" class="outreach-log-input" data-draft-id="${escapeHtml(outreachEntry.draft_id || '')}" data-field="follow_up_date" value="${escapeHtml(outreachEntry.follow_up_date || '')}" placeholder="follow_up_date">
+                    <textarea class="outreach-log-notes-input" data-draft-id="${escapeHtml(outreachEntry.draft_id || '')}" placeholder="notes">${escapeHtml(outreachEntry.notes || '')}</textarea>
+                    <div class="review-actions">
+                      <button type="button" class="folder-outreach-save-button" data-draft-id="${escapeHtml(outreachEntry.draft_id || '')}">Save Outreach</button>
+                    </div>
+                    <div class="review-save-status mono" data-folder-outreach-status="${escapeHtml(outreachEntry.draft_id || '')}"></div>
+                  ` : '<div class="hint">not yet available</div>'}
+                </div>
+              </details>
+            </div>
+          </details>
+        `;
+      }).join('') : '<div class="hint">No contact folders yet.</div>';
+
+      list.querySelectorAll('.folder-target-save-button').forEach((node) => {
+        node.addEventListener('click', async () => {
+          const candidateId = node.getAttribute('data-candidate-id') || '';
+          const reviewStatus = node.getAttribute('data-review-status') || '';
+          const notesNode = list.querySelector(`.target-candidate-notes-input[data-candidate-id="${candidateId}"]`);
+          const statusNode = list.querySelector(`.review-save-status[data-folder-target-status="${candidateId}"]`);
+          const reviewerNotes = notesNode ? notesNode.value : '';
+          if (statusNode) statusNode.textContent = 'saving...';
+          try {
+            const res = await fetch('/api/target_candidate', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ candidate_id: candidateId, review_status: reviewStatus, reviewer_notes: reviewerNotes })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) throw new Error(data.error || 'target candidate save failed');
+            if (statusNode) statusNode.textContent = `saved ${reviewStatus}`;
+            await refresh();
+          } catch (err) {
+            if (statusNode) statusNode.textContent = String(err?.message || err);
+          }
+        });
+      });
+
+      list.querySelectorAll('.folder-target-delete-button').forEach((node) => {
+        node.addEventListener('click', async () => {
+          const candidateId = node.getAttribute('data-candidate-id') || '';
+          if (!candidateId) return;
+          if (!window.confirm(`Delete target candidate ${candidateId}?`)) return;
+          const statusNode = list.querySelector(`.review-save-status[data-folder-target-status="${candidateId}"]`);
+          if (statusNode) statusNode.textContent = 'deleting...';
+          try {
+            const res = await fetch('/api/target_candidate', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                candidate_id: candidateId,
+                review_status: 'delete',
+                reviewer_notes: ''
+              })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok || data.deleted !== true) {
+              throw new Error(data.error || 'target candidate delete failed');
+            }
+            await refresh();
+          } catch (err) {
+            if (statusNode) statusNode.textContent = String(err?.message || err);
+          }
+        });
+      });
+
+      list.querySelectorAll('.folder-contact-save-button').forEach((node) => {
+        node.addEventListener('click', async () => {
+          const requestId = node.getAttribute('data-request-id') || '';
+          const url = node.getAttribute('data-url') || '';
+          const reviewStatus = node.getAttribute('data-review-status') || '';
+          const notesNode = list.querySelector(`.contact-discovery-notes-input[data-request-id="${requestId}"][data-url="${url}"]`);
+          const statusNode = list.querySelector(`.review-save-status[data-folder-contact-status="${requestId}::${url}"]`);
+          const reviewerNotes = notesNode ? notesNode.value : '';
+          if (statusNode) statusNode.textContent = 'saving...';
+          try {
+            const res = await fetch('/api/contact_discovery_request', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ request_id: requestId, url, review_status: reviewStatus, reviewer_notes: reviewerNotes })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) throw new Error(data.error || 'contact discovery save failed');
+            if (statusNode) statusNode.textContent = `saved ${reviewStatus}`;
+            await refresh();
+          } catch (err) {
+            if (statusNode) statusNode.textContent = String(err?.message || err);
+          }
+        });
+      });
+
+      list.querySelectorAll('.folder-draft-save-button').forEach((node) => {
+        node.addEventListener('click', async () => {
+          const draftId = node.getAttribute('data-draft-id') || '';
+          const subjectNode = list.querySelector(`.draft-subject-input[data-draft-id="${draftId}"]`);
+          const bodyNode = list.querySelector(`.draft-body-input[data-draft-id="${draftId}"]`);
+          const statusNode = list.querySelector(`.review-save-status[data-folder-draft-status="${draftId}"]`);
+          if (statusNode) statusNode.textContent = 'saving...';
+          try {
+            const res = await fetch('/api/message_draft', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ draft_id: draftId, subject: subjectNode ? subjectNode.value : '', email_body: bodyNode ? bodyNode.value : '' })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) throw new Error(data.error || 'draft save failed');
+            if (statusNode) statusNode.textContent = 'saved';
+            await refresh();
+          } catch (err) {
+            if (statusNode) statusNode.textContent = String(err?.message || err);
+          }
+        });
+      });
+
+      list.querySelectorAll('.folder-review-save-button').forEach((node) => {
+        node.addEventListener('click', async () => {
+          const draftId = node.getAttribute('data-draft-id') || '';
+          const decision = node.getAttribute('data-decision') || '';
+          const notesNode = list.querySelector(`.review-notes-input[data-draft-id="${draftId}"]`);
+          const statusNode = list.querySelector(`.review-save-status[data-folder-review-status="${draftId}"]`);
+          if (statusNode) statusNode.textContent = 'saving...';
+          try {
+            const res = await fetch('/api/review_decision', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ draft_id: draftId, decision, reviewer_notes: notesNode ? notesNode.value : '' })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) throw new Error(data.error || 'review save failed');
+            if (statusNode) statusNode.textContent = `saved ${decision}`;
+            await refresh();
+          } catch (err) {
+            if (statusNode) statusNode.textContent = String(err?.message || err);
+          }
+        });
+      });
+
+      list.querySelectorAll('.folder-outreach-save-button').forEach((node) => {
+        node.addEventListener('click', async () => {
+          const draftId = node.getAttribute('data-draft-id') || '';
+          const statusNode = list.querySelector(`.review-save-status[data-folder-outreach-status="${draftId}"]`);
+          const selectNode = list.querySelector(`.outreach-log-select[data-draft-id="${draftId}"]`);
+          const sentNode = list.querySelector(`.outreach-log-input[data-draft-id="${draftId}"][data-field="sent_manually_at"]`);
+          const responseNode = list.querySelector(`.outreach-log-input[data-draft-id="${draftId}"][data-field="response_status"]`);
+          const followNode = list.querySelector(`.outreach-log-input[data-draft-id="${draftId}"][data-field="follow_up_date"]`);
+          const notesNode = list.querySelector(`.outreach-log-notes-input[data-draft-id="${draftId}"]`);
+          if (statusNode) statusNode.textContent = 'saving...';
+          try {
+            const res = await fetch('/api/outreach_log', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                draft_id: draftId,
+                status: selectNode ? selectNode.value : 'not_sent',
+                sent_manually_at: sentNode ? sentNode.value : '',
+                response_status: responseNode ? responseNode.value : '',
+                follow_up_date: followNode ? followNode.value : '',
+                notes: notesNode ? notesNode.value : ''
+              })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) throw new Error(data.error || 'outreach log save failed');
+            if (statusNode) statusNode.textContent = 'saved';
+            await refresh();
+          } catch (err) {
+            if (statusNode) statusNode.textContent = String(err?.message || err);
+          }
+        });
+      });
     }
 
     function renderKillButton(run) {
@@ -2355,6 +3160,10 @@
       });
       byId('subtitle').textContent = `${data.active_workspace || ''}  ${pipe.current || ''}  ${run.pipeline || ''}  ${run.hh_mm || ''}  ${run.logdir || ''}`.trim();
       const status = run.status || 'unknown';
+      if (isTerminalRunStatus(status))
+        stopPassiveRefreshTimer()
+      else
+        ensurePassiveRefreshTimer()
       const statusEl = byId('run-status');
       statusEl.textContent = status;
       statusEl.className = `status ${status}`;
@@ -2392,14 +3201,19 @@
       renderPublicistSource(data.publicist_source || {});
       renderPublicistCampaignConfig(data.publicist_campaign_config || {});
       renderAudienceSuggestions(data.publicist_audience_suggestions || {});
+      renderContactFolders(data.publicist_contact_folders || {});
       renderReviewDecisions(data.publicist_review || {}, data.publicist_enriched_drafts || {});
+      renderEnrichedDraftsPanel(data.publicist_enriched_drafts || {});
       renderOutreachLog(data.publicist_outreach_log || {});
+      renderContactLedger(data.publicist_contact_ledger || {});
       renderSqliteInsights(data.publicist_sqlite_insights || {});
-      renderResearchRequests(data.publicist_research_requests || {});
+      renderResearchRequests(data.publicist_research_requests || {}, data.publicist_research_results || {}, data.publicist_enriched_drafts || {});
       renderResearchResults(data.publicist_research_results || {});
       renderTargetCandidates(data.publicist_target_candidates || {});
+      renderQualifiedTargets(data.publicist_qualified_targets || {});
       renderContactDiscovery(data.publicist_contact_discovery_requests || {});
       renderContactPageResults(data.publicist_contact_page_results || {});
+      renderNextActions(data.publicist_next_actions || {});
       renderSteps(data.steps);
       byId('latest-log').textContent = data.latest_log || '';
       byId('latest-err').textContent = data.latest_err || '';
@@ -2447,6 +3261,7 @@
     async function launchPipeline() {
       if (launchBusy) return;
       launchBusy = true;
+      ensurePassiveRefreshTimer();
       const launchButton = byId('launch-button');
       const result = byId('launch-result');
       launchButton.disabled = true;
@@ -2690,7 +3505,7 @@
     }
 
     refresh().catch(console.error);
-    setInterval(() => refresh().catch(console.error), 2000);
+    ensurePassiveRefreshTimer();
     byId('pipeline-select').addEventListener('change', () => {
       controlsDirty = true;
       saveControlState().catch((err) => {

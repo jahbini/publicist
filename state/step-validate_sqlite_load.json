@@ -1,0 +1,8 @@
+{
+  "status": "done",
+  "done": true,
+  "dirty": false,
+  "finished_at": "2026-12-12T02:16:56.404Z",
+  "step": "validate_sqlite_load",
+  "updated_at": "2026-12-12T02:16:56.404Z"
+}

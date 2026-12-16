@@ -1,0 +1,25 @@
+# Doug Rankin — Island Paintings Project
+# Human override layer for this pipe. The recipe (config/publicist_draft_agent.yaml)
+# stays campaign-neutral; everything Rankin-specific lives here and in source/.
+pipeline: publicist_draft_agent
+
+run:
+  campaign_name: Doug Rankin — Island Paintings Project
+  brand_name: Doug Rankin
+  launch_city: Saipan, CNMI & Guam
+
+load_material:
+  announcement_date: "2026-12-11"
+  review_goal: >-
+    Prepare reviewed outreach to locate and document Doug Rankin paintings across
+    the CNMI and Guam, and to gather photographs, stories, and leads for the
+    forthcoming Facebook page. Drafts only — nothing is sent automatically.
+
+draft_messages:
+  signature_name: "James Hinds, for the Rankin family (jahbini@icloud.com)"
+  call_to_action: >-
+    If you own or know of a Doug Rankin painting, we would be grateful for a photo
+    and a note on where it hangs, any memories or context about his work, and the
+    names of others who may have his art or remember it. We would also welcome your
+    permission to photograph the work for documentation, with no obligation beyond
+    that. Nothing is published or sent without review.

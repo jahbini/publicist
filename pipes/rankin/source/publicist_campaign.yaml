@@ -1,0 +1,48 @@
+# Doug Rankin — Island Paintings Project
+# Audiences for locating and documenting Doug Rankin paintings across the CNMI and Guam,
+# and seeding a dedicated Facebook page. One reviewed outreach draft is produced per audience.
+# audience_overrides lets us define island-specific audiences beyond the generic defaults.
+
+priority_audiences:
+  - museums_cultural_institutions
+  - government_cultural_agencies
+  - galleries_arts_councils
+  - hotels_resorts_businesses
+  - longtime_residents_collectors
+  - local_media
+  - schools_libraries_universities
+  - community_historical_groups
+
+audience_overrides:
+  museums_cultural_institutions:
+    label: Museums & cultural centers
+    angle: Present the project as preserving part of the Marianas' visual heritage, and ask whether any Doug Rankin works are in their collection or on display.
+    rationale: Museums and cultural centers are among the most likely holders of island art and are natural partners for preservation and a future exhibition.
+  government_cultural_agencies:
+    label: Government arts & historic preservation offices
+    angle: Frame the effort as cultural documentation worthy of public support, and ask about works held in government offices or agency collections across the CNMI and Guam.
+    rationale: Arts councils and historic preservation offices hold public art and can point the family to other holders and records.
+  galleries_arts_councils:
+    label: Galleries & arts organizations
+    angle: Invite galleries and arts groups to share any Rankin works they hold or have sold, and to help spread the call for photographs and stories.
+    rationale: Galleries track provenance and collectors and can amplify the search through their networks.
+  hotels_resorts_businesses:
+    label: Hotels, resorts & businesses
+    angle: Note that many island businesses display local paintings, and ask courteously whether a Rankin work hangs on their walls and whether it may be photographed.
+    rationale: Hotels, banks, and offices are common homes for island art and are approachable for documentation.
+  longtime_residents_collectors:
+    label: Longtime residents & private collectors
+    angle: Appeal to personal memory and island pride, inviting owners to share photos, stories, and the location of paintings they hold.
+    rationale: Private homes hold much of the surviving work and the richest memories of the artist.
+  local_media:
+    label: Island newspapers, radio & TV
+    angle: Offer the story of a family documenting their father's art and a public call for help, timed to the forthcoming Facebook page launch.
+    rationale: Local media can reach the whole community quickly and surface owners the family cannot find directly.
+  schools_libraries_universities:
+    label: Schools, libraries & universities
+    angle: Connect the project to arts education and local history, and ask about works held in campus or library collections.
+    rationale: Educational institutions hold collections and can introduce the art to the new generation the project hopes to reach.
+  community_historical_groups:
+    label: Community & historical societies
+    angle: Ask cultural and historical groups to contribute memories, context, and leads on where paintings are held today.
+    rationale: These groups keep community memory and can connect the search to the people who knew the artist.

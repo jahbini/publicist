@@ -1,7 +1,0 @@
-# MLX runtime requirements only.
-# Keep this file limited to the packages needed by pipeline_runner.coffee
-# and the MLX admin upgrade path.
-
-mlx==0.31.2
-mlx-lm==0.31.3
-mlx-metal==0.31.2

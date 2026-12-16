@@ -1,29 +1,19 @@
 {
-  "name": "mlx-mlxtrain-starter-config",
-  "version": "1.0.0",
-  "description": "",
-  "main": "pipeline_runner.coffee",
+  "name": "pipeline-pipes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multi-pipe starter for @jahbini/pipeline. Shared model in build/, multiple application pipes under pipes/. Each pipe is its own workspace; the model + venv + UI are shared at the top.",
   "scripts": {
-    "pipeline": "coffee pipeline_runner.coffee"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "packageManager": "pnpm@10.33.0",
-  "devDependencies": {
-    "coffeescript": "^2.7.0"
+    "setup": "./run-first.sh",
+    "model": "./bin/model.sh",
+    "ui": "coffee ./node_modules/@jahbini/pipeline/pipe_ui_runner.coffee",
+    "ui:net": "UI_BIND_MODE=net coffee ./node_modules/@jahbini/pipeline/pipe_ui_runner.coffee",
+    "pipe:new": "./bin/pipe-new.sh",
+    "clean": "rm -rf .venv build/* pipes/*/state pipes/*/env pipes/*/logs pipes/*/runtime.sqlite* pipes/*/experiment.yaml pipes/*/params pipes/*/tested pipes/*/out pipes/*/data pipes/*/pipeline.json pipes/*/override pipes/*/control_override.yaml pipes/*/.venv && touch build/.gitkeep"
   },
   "dependencies": {
+    "@jahbini/pipeline": "github:jahbini/pipeline",
     "axios": "^1.15.1",
-    "cheerio": "^1.2.0",
-    "coffee": "^5.5.1",
-    "d3-dsv": "^3.0.1",
-    "fs-extra": "^11.3.4",
-    "js-yaml": "^4.1.1",
-    "lodash": "^4.18.1",
-    "seedrandom": "^3.0.5",
-    "shell-quote": "^1.8.3",
-    "sqlite": "^5.1.1",
-    "sqlite3": "^5.1.7"
+    "cheerio": "^1.2.0"
   }
 }

@@ -13,7 +13,9 @@ artifacts:
   audience_profiles:
     target: out/audience_profiles.yaml
   contact_ledger:
-    target: out/contact_ledger.yaml
+    target: out/contact_ledger.base.yaml
+  contact_ledger_with_targets:
+    target: out/contact_ledger.targets.yaml
   contact_ledger_enriched:
     target: out/contact_ledger.yaml
   message_drafts:
@@ -50,7 +52,7 @@ artifacts:
     target: out/review_packet.md
 
 load_material:
-  run: ../agents/publicist/load_material.coffee
+  run: publicist/load_material.coffee
   depends_on: []
   needs: []
   makes: [source_material]
@@ -59,25 +61,25 @@ load_material:
   review_goal: Prepare reviewed outreach drafts only.
 
 suggest_audiences:
-  run: ../agents/publicist/suggest_audiences.coffee
+  run: publicist/suggest_audiences.coffee
   depends_on: [load_material]
   needs: [source_material]
   makes: [audience_suggestions]
 
 identify_audiences:
-  run: ../agents/publicist/identify_audiences.coffee
+  run: publicist/identify_audiences.coffee
   depends_on: [load_material]
   needs: [source_material]
   makes: [audience_profiles]
 
 build_contact_ledger:
-  run: ../agents/publicist/build_contact_ledger.coffee
+  run: publicist/build_contact_ledger.coffee
   depends_on: [identify_audiences]
   needs: [audience_profiles]
   makes: [contact_ledger]
 
 draft_messages:
-  run: ../agents/publicist/draft_messages.coffee
+  run: publicist/draft_messages.coffee
   depends_on: [build_contact_ledger]
   needs: [source_material, audience_profiles, contact_ledger]
   makes: [message_drafts]
@@ -85,57 +87,57 @@ draft_messages:
   signature_name: Campaign Team
 
 init_review_decisions:
-  run: ../agents/publicist/init_review_decisions.coffee
+  run: publicist/init_review_decisions.coffee
   depends_on: [draft_messages]
   needs: [message_drafts]
   makes: [review_decisions]
 
 init_outreach_log:
-  run: ../agents/publicist/init_outreach_log.coffee
+  run: publicist/init_outreach_log.coffee
   depends_on: [init_review_decisions]
   needs: [message_drafts, review_decisions]
   makes: [outreach_log]
 
 validate_sqlite_load:
-  run: ../agents/publicist/validate_sqlite_load.coffee
+  run: publicist/validate_sqlite_load.coffee
   depends_on: [init_outreach_log]
   needs: [audience_profiles, contact_ledger, message_drafts, review_decisions]
   makes: [sqlite_load_report]
 
 init_sqlite_memory:
-  run: ../agents/publicist/init_sqlite_memory.coffee
+  run: publicist/init_sqlite_memory.coffee
   depends_on: [validate_sqlite_load]
   needs: []
   makes: [sqlite_init_report]
   schema_path: db/publicist/schema.sql
 
 write_sqlite_memory:
-  run: ../agents/publicist/write_sqlite_memory.coffee
+  run: publicist/write_sqlite_memory.coffee
   depends_on: [init_sqlite_memory]
   needs: [contact_ledger, message_drafts, review_decisions]
   makes: [sqlite_write_report]
 
 query_sqlite_memory:
-  run: ../agents/publicist/query_sqlite_memory.coffee
+  run: publicist/query_sqlite_memory.coffee
   depends_on: [write_sqlite_memory]
   needs: []
   makes: [sqlite_insights]
 
 recommend_next_actions:
-  run: ../agents/publicist/recommend_next_actions.coffee
+  run: publicist/recommend_next_actions.coffee
   depends_on: [query_sqlite_memory]
   needs: [sqlite_insights, contact_ledger, review_decisions]
   makes: [next_actions]
   stale_after_days: 14
 
 plan_research_requests:
-  run: ../agents/publicist/plan_research_requests.coffee
+  run: publicist/plan_research_requests.coffee
   depends_on: [recommend_next_actions]
   needs: [contact_ledger, audience_profiles, next_actions]
   makes: [research_requests]
 
 fetch_research:
-  run: ../agents/publicist/fetch_research.coffee
+  run: publicist/fetch_research.coffee
   depends_on: [plan_research_requests]
   needs: [research_requests]
   makes: [research_results]
@@ -143,43 +145,49 @@ fetch_research:
   max_response_bytes: 262144
 
 extract_targets:
-  run: ../agents/publicist/extract_targets.coffee
+  run: publicist/extract_targets.coffee
   depends_on: [fetch_research]
   needs: [research_results, audience_profiles]
   makes: [target_candidates]
 
 enrich_drafts_with_research:
-  run: ../agents/publicist/enrich_drafts_with_research.coffee
+  run: publicist/enrich_drafts_with_research.coffee
   depends_on: [fetch_research]
   needs: [research_results, message_drafts, review_decisions]
   makes: [enriched_drafts]
 
 qualify_targets:
-  run: ../agents/publicist/qualify_targets.coffee
+  run: publicist/qualify_targets.coffee
   depends_on: [extract_targets]
   needs: [target_candidates]
   makes: [qualified_targets]
 
+merge_qualified_targets_into_contact_ledger:
+  run: publicist/merge_qualified_targets_into_contact_ledger.coffee
+  depends_on: [build_contact_ledger, qualify_targets]
+  needs: [contact_ledger, qualified_targets]
+  makes: [contact_ledger_with_targets]
+
 plan_contact_discovery:
-  run: ../agents/publicist/plan_contact_discovery.coffee
+  run: publicist/plan_contact_discovery.coffee
   depends_on: [qualify_targets]
   needs: [qualified_targets]
   makes: [contact_discovery_requests]
 
 fetch_contact_pages:
-  run: ../agents/publicist/fetch_contact_pages.coffee
+  run: publicist/fetch_contact_pages.coffee
   depends_on: [plan_contact_discovery]
   needs: [contact_discovery_requests]
   makes: [contact_page_results]
 
 merge_contact_page_results_into_contact_ledger:
-  run: ../agents/publicist/merge_contact_page_results_into_contact_ledger.coffee
-  depends_on: [fetch_contact_pages]
-  needs: [contact_ledger, contact_page_results]
+  run: publicist/merge_contact_page_results_into_contact_ledger.coffee
+  depends_on: [fetch_contact_pages, merge_qualified_targets_into_contact_ledger]
+  needs: [contact_ledger_with_targets, contact_page_results]
   makes: [contact_ledger_enriched]
 
 write_review_packet:
-  run: ../agents/publicist/write_review_packet.coffee
+  run: publicist/write_review_packet.coffee
   depends_on: [merge_contact_page_results_into_contact_ledger, enrich_drafts_with_research]
   needs: [source_material, audience_suggestions, audience_profiles, contact_ledger_enriched, message_drafts, review_decisions, outreach_log, sqlite_load_report, next_actions, research_requests, research_results, target_candidates, qualified_targets, contact_page_results, enriched_drafts]
   makes: [review_packet]

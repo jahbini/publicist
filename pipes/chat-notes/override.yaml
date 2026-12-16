@@ -1,0 +1,13 @@
+# chat-notes — KAG ingest of a ChatGPT export (deferred/experimental pipe).
+# Recipe: config/chat_notes_ite.yaml. Mirrors writeStory's KAG flow; the
+# oracle classification step is intentionally gated `depends_on: [never]`
+# in the recipe until classification is un-deferred.
+pipeline: chat_notes_ite
+
+# Point this at your own unpacked OpenAI export directory before running.
+seed_chat_sqlite:
+  chat_export_dir: /Users/jahbini/Downloads/OpenAI-export/User Online Activity/Conversations__692c42c0b4ab1b217539c2819c94c1a6d36d9e09e276e753bbaf14aea8c7f5e6-chatgpt-0001
+
+# Shared model from the project root build/ (see README "Using the shared model").
+oracle_ask_sqlite:
+  model_dir: ../../build/model4

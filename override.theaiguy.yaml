@@ -1,7 +1,0 @@
-pipeline: train_lora
-model: Qwen/Qwen3-4B-Instruct-2507
-
-lora_train:
-  mlx:
-    max-seq-length: 2048
-    learning-rate: 0.00005

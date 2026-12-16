@@ -1,0 +1,232 @@
+{"at":"2026-12-12T02:16:56.241Z","type":"step","phase":"scheduled","step":"load_material"}
+{"at":"2026-12-12T02:16:56.242Z","type":"step","phase":"running","step":"load_material"}
+{"at":"2026-12-12T02:16:56.255Z","step":"load_material","type":"make","phase":"request","artifact":"source_material","artifact_detail":"source_material target=out/source_material.yaml","value_summary":{"kind":"object","count":10}}
+{"at":"2026-12-12T02:16:56.255Z","step":"load_material","type":"make","phase":"written","artifact":"source_material","artifact_detail":"source_material target=out/source_material.yaml","value_summary":{"kind":"object","count":10}}
+{"at":"2026-12-12T02:16:56.255Z","step":"load_material","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:56.256Z","type":"step","phase":"finished","step":"load_material","status":"done"}
+{"at":"2026-12-12T02:16:56.256Z","type":"step","phase":"scheduled","step":"suggest_audiences"}
+{"at":"2026-12-12T02:16:56.256Z","type":"step","phase":"scheduled","step":"identify_audiences"}
+{"at":"2026-12-12T02:16:56.257Z","type":"step","phase":"running","step":"suggest_audiences"}
+{"at":"2026-12-12T02:16:56.266Z","step":"suggest_audiences","type":"need","phase":"request","artifact":"source_material","artifact_detail":"source_material target=out/source_material.yaml"}
+{"at":"2026-12-12T02:16:56.266Z","step":"suggest_audiences","type":"need","phase":"resolved","artifact":"source_material","artifact_detail":"source_material target=out/source_material.yaml","value_summary":{"kind":"object","count":10}}
+{"at":"2026-12-12T02:16:56.267Z","type":"step","phase":"running","step":"identify_audiences"}
+{"at":"2026-12-12T02:16:56.275Z","step":"identify_audiences","type":"need","phase":"request","artifact":"source_material","artifact_detail":"source_material target=out/source_material.yaml"}
+{"at":"2026-12-12T02:16:56.275Z","step":"identify_audiences","type":"need","phase":"resolved","artifact":"source_material","artifact_detail":"source_material target=out/source_material.yaml","value_summary":{"kind":"object","count":10}}
+{"at":"2026-12-12T02:16:56.276Z","step":"suggest_audiences","type":"make","phase":"request","artifact":"audience_suggestions","artifact_detail":"audience_suggestions target=out/audience_suggestions.yaml","value_summary":{"kind":"object","count":7}}
+{"at":"2026-12-12T02:16:56.277Z","step":"suggest_audiences","type":"make","phase":"written","artifact":"audience_suggestions","artifact_detail":"audience_suggestions target=out/audience_suggestions.yaml","value_summary":{"kind":"object","count":7}}
+{"at":"2026-12-12T02:16:56.277Z","step":"suggest_audiences","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:56.278Z","step":"identify_audiences","type":"make","phase":"request","artifact":"audience_profiles","artifact_detail":"audience_profiles target=out/audience_profiles.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.278Z","step":"identify_audiences","type":"make","phase":"written","artifact":"audience_profiles","artifact_detail":"audience_profiles target=out/audience_profiles.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.279Z","step":"identify_audiences","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:56.280Z","type":"step","phase":"finished","step":"suggest_audiences","status":"done"}
+{"at":"2026-12-12T02:16:56.281Z","type":"step","phase":"finished","step":"identify_audiences","status":"done"}
+{"at":"2026-12-12T02:16:56.281Z","type":"step","phase":"scheduled","step":"build_contact_ledger"}
+{"at":"2026-12-12T02:16:56.282Z","type":"step","phase":"running","step":"build_contact_ledger"}
+{"at":"2026-12-12T02:16:56.289Z","step":"build_contact_ledger","type":"need","phase":"request","artifact":"audience_profiles","artifact_detail":"audience_profiles target=out/audience_profiles.yaml"}
+{"at":"2026-12-12T02:16:56.290Z","step":"build_contact_ledger","type":"need","phase":"resolved","artifact":"audience_profiles","artifact_detail":"audience_profiles target=out/audience_profiles.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.292Z","step":"build_contact_ledger","type":"make","phase":"request","artifact":"contact_ledger","artifact_detail":"contact_ledger target=out/contact_ledger.base.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.292Z","step":"build_contact_ledger","type":"make","phase":"written","artifact":"contact_ledger","artifact_detail":"contact_ledger target=out/contact_ledger.base.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.293Z","step":"build_contact_ledger","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:56.294Z","type":"step","phase":"finished","step":"build_contact_ledger","status":"done"}
+{"at":"2026-12-12T02:16:56.295Z","type":"step","phase":"scheduled","step":"draft_messages"}
+{"at":"2026-12-12T02:16:56.296Z","type":"step","phase":"running","step":"draft_messages"}
+{"at":"2026-12-12T02:16:56.319Z","step":"draft_messages","type":"need","phase":"request","artifact":"source_material","artifact_detail":"source_material target=out/source_material.yaml"}
+{"at":"2026-12-12T02:16:56.320Z","step":"draft_messages","type":"need","phase":"resolved","artifact":"source_material","artifact_detail":"source_material target=out/source_material.yaml","value_summary":{"kind":"object","count":10}}
+{"at":"2026-12-12T02:16:56.320Z","step":"draft_messages","type":"need","phase":"request","artifact":"audience_profiles","artifact_detail":"audience_profiles target=out/audience_profiles.yaml"}
+{"at":"2026-12-12T02:16:56.321Z","step":"draft_messages","type":"need","phase":"resolved","artifact":"audience_profiles","artifact_detail":"audience_profiles target=out/audience_profiles.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.322Z","step":"draft_messages","type":"need","phase":"request","artifact":"contact_ledger","artifact_detail":"contact_ledger target=out/contact_ledger.base.yaml"}
+{"at":"2026-12-12T02:16:56.323Z","step":"draft_messages","type":"need","phase":"resolved","artifact":"contact_ledger","artifact_detail":"contact_ledger target=out/contact_ledger.base.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.326Z","step":"draft_messages","type":"make","phase":"request","artifact":"message_drafts","artifact_detail":"message_drafts target=out/message_drafts.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.327Z","step":"draft_messages","type":"make","phase":"written","artifact":"message_drafts","artifact_detail":"message_drafts target=out/message_drafts.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.328Z","step":"draft_messages","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:56.330Z","type":"step","phase":"finished","step":"draft_messages","status":"done"}
+{"at":"2026-12-12T02:16:56.331Z","type":"step","phase":"scheduled","step":"init_review_decisions"}
+{"at":"2026-12-12T02:16:56.333Z","type":"step","phase":"running","step":"init_review_decisions"}
+{"at":"2026-12-12T02:16:56.340Z","step":"init_review_decisions","type":"need","phase":"request","artifact":"message_drafts","artifact_detail":"message_drafts target=out/message_drafts.yaml"}
+{"at":"2026-12-12T02:16:56.341Z","step":"init_review_decisions","type":"need","phase":"resolved","artifact":"message_drafts","artifact_detail":"message_drafts target=out/message_drafts.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.342Z","step":"init_review_decisions","type":"make","phase":"request","artifact":"review_decisions","artifact_detail":"review_decisions target=out/review_decisions.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.344Z","step":"init_review_decisions","type":"make","phase":"written","artifact":"review_decisions","artifact_detail":"review_decisions target=out/review_decisions.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.345Z","step":"init_review_decisions","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:56.346Z","type":"step","phase":"finished","step":"init_review_decisions","status":"done"}
+{"at":"2026-12-12T02:16:56.348Z","type":"step","phase":"scheduled","step":"init_outreach_log"}
+{"at":"2026-12-12T02:16:56.349Z","type":"step","phase":"running","step":"init_outreach_log"}
+{"at":"2026-12-12T02:16:56.358Z","step":"init_outreach_log","type":"need","phase":"request","artifact":"message_drafts","artifact_detail":"message_drafts target=out/message_drafts.yaml"}
+{"at":"2026-12-12T02:16:56.360Z","step":"init_outreach_log","type":"need","phase":"resolved","artifact":"message_drafts","artifact_detail":"message_drafts target=out/message_drafts.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.361Z","step":"init_outreach_log","type":"need","phase":"request","artifact":"review_decisions","artifact_detail":"review_decisions target=out/review_decisions.yaml"}
+{"at":"2026-12-12T02:16:56.363Z","step":"init_outreach_log","type":"need","phase":"resolved","artifact":"review_decisions","artifact_detail":"review_decisions target=out/review_decisions.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.365Z","step":"init_outreach_log","type":"make","phase":"request","artifact":"outreach_log","artifact_detail":"outreach_log target=out/outreach_log.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.366Z","step":"init_outreach_log","type":"make","phase":"written","artifact":"outreach_log","artifact_detail":"outreach_log target=out/outreach_log.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.367Z","step":"init_outreach_log","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:56.369Z","type":"step","phase":"finished","step":"init_outreach_log","status":"done"}
+{"at":"2026-12-12T02:16:56.371Z","type":"step","phase":"scheduled","step":"validate_sqlite_load"}
+{"at":"2026-12-12T02:16:56.372Z","type":"step","phase":"running","step":"validate_sqlite_load"}
+{"at":"2026-12-12T02:16:56.383Z","step":"validate_sqlite_load","type":"need","phase":"request","artifact":"audience_profiles","artifact_detail":"audience_profiles target=out/audience_profiles.yaml"}
+{"at":"2026-12-12T02:16:56.385Z","step":"validate_sqlite_load","type":"need","phase":"resolved","artifact":"audience_profiles","artifact_detail":"audience_profiles target=out/audience_profiles.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.387Z","step":"validate_sqlite_load","type":"need","phase":"request","artifact":"contact_ledger","artifact_detail":"contact_ledger target=out/contact_ledger.base.yaml"}
+{"at":"2026-12-12T02:16:56.389Z","step":"validate_sqlite_load","type":"need","phase":"resolved","artifact":"contact_ledger","artifact_detail":"contact_ledger target=out/contact_ledger.base.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.391Z","step":"validate_sqlite_load","type":"need","phase":"request","artifact":"message_drafts","artifact_detail":"message_drafts target=out/message_drafts.yaml"}
+{"at":"2026-12-12T02:16:56.393Z","step":"validate_sqlite_load","type":"need","phase":"resolved","artifact":"message_drafts","artifact_detail":"message_drafts target=out/message_drafts.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.394Z","step":"validate_sqlite_load","type":"need","phase":"request","artifact":"review_decisions","artifact_detail":"review_decisions target=out/review_decisions.yaml"}
+{"at":"2026-12-12T02:16:56.396Z","step":"validate_sqlite_load","type":"need","phase":"resolved","artifact":"review_decisions","artifact_detail":"review_decisions target=out/review_decisions.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.398Z","step":"validate_sqlite_load","type":"make","phase":"request","artifact":"sqlite_load_report","artifact_detail":"sqlite_load_report target=out/sqlite_load_report.yaml","value_summary":{"kind":"object","count":9}}
+{"at":"2026-12-12T02:16:56.400Z","step":"validate_sqlite_load","type":"make","phase":"written","artifact":"sqlite_load_report","artifact_detail":"sqlite_load_report target=out/sqlite_load_report.yaml","value_summary":{"kind":"object","count":9}}
+{"at":"2026-12-12T02:16:56.401Z","step":"validate_sqlite_load","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:56.404Z","type":"step","phase":"finished","step":"validate_sqlite_load","status":"done"}
+{"at":"2026-12-12T02:16:56.405Z","type":"step","phase":"scheduled","step":"init_sqlite_memory"}
+{"at":"2026-12-12T02:16:56.407Z","type":"step","phase":"running","step":"init_sqlite_memory"}
+{"at":"2026-12-12T02:16:56.413Z","step":"init_sqlite_memory","type":"make","phase":"request","artifact":"sqlite_init_report","artifact_detail":"sqlite_init_report target=out/sqlite_init_report.yaml","value_summary":{"kind":"object","count":6}}
+{"at":"2026-12-12T02:16:56.415Z","step":"init_sqlite_memory","type":"make","phase":"written","artifact":"sqlite_init_report","artifact_detail":"sqlite_init_report target=out/sqlite_init_report.yaml","value_summary":{"kind":"object","count":6}}
+{"at":"2026-12-12T02:16:56.417Z","step":"init_sqlite_memory","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:56.419Z","type":"step","phase":"finished","step":"init_sqlite_memory","status":"done"}
+{"at":"2026-12-12T02:16:56.421Z","type":"step","phase":"scheduled","step":"write_sqlite_memory"}
+{"at":"2026-12-12T02:16:56.423Z","type":"step","phase":"running","step":"write_sqlite_memory"}
+{"at":"2026-12-12T02:16:56.438Z","step":"write_sqlite_memory","type":"need","phase":"request","artifact":"contact_ledger","artifact_detail":"contact_ledger target=out/contact_ledger.base.yaml"}
+{"at":"2026-12-12T02:16:56.441Z","step":"write_sqlite_memory","type":"need","phase":"resolved","artifact":"contact_ledger","artifact_detail":"contact_ledger target=out/contact_ledger.base.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.444Z","step":"write_sqlite_memory","type":"need","phase":"request","artifact":"message_drafts","artifact_detail":"message_drafts target=out/message_drafts.yaml"}
+{"at":"2026-12-12T02:16:56.446Z","step":"write_sqlite_memory","type":"need","phase":"resolved","artifact":"message_drafts","artifact_detail":"message_drafts target=out/message_drafts.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.448Z","step":"write_sqlite_memory","type":"need","phase":"request","artifact":"review_decisions","artifact_detail":"review_decisions target=out/review_decisions.yaml"}
+{"at":"2026-12-12T02:16:56.450Z","step":"write_sqlite_memory","type":"need","phase":"resolved","artifact":"review_decisions","artifact_detail":"review_decisions target=out/review_decisions.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.452Z","step":"write_sqlite_memory","type":"make","phase":"request","artifact":"sqlite_write_report","artifact_detail":"sqlite_write_report target=out/sqlite_write_report.yaml","value_summary":{"kind":"object","count":7}}
+{"at":"2026-12-12T02:16:56.454Z","step":"write_sqlite_memory","type":"make","phase":"written","artifact":"sqlite_write_report","artifact_detail":"sqlite_write_report target=out/sqlite_write_report.yaml","value_summary":{"kind":"object","count":7}}
+{"at":"2026-12-12T02:16:56.457Z","step":"write_sqlite_memory","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:56.460Z","type":"step","phase":"finished","step":"write_sqlite_memory","status":"done"}
+{"at":"2026-12-12T02:16:56.462Z","type":"step","phase":"scheduled","step":"query_sqlite_memory"}
+{"at":"2026-12-12T02:16:56.465Z","type":"step","phase":"running","step":"query_sqlite_memory"}
+{"at":"2026-12-12T02:16:56.473Z","step":"query_sqlite_memory","type":"make","phase":"request","artifact":"sqlite_insights","artifact_detail":"sqlite_insights target=out/sqlite_insights.yaml","value_summary":{"kind":"object","count":7}}
+{"at":"2026-12-12T02:16:56.475Z","step":"query_sqlite_memory","type":"make","phase":"written","artifact":"sqlite_insights","artifact_detail":"sqlite_insights target=out/sqlite_insights.yaml","value_summary":{"kind":"object","count":7}}
+{"at":"2026-12-12T02:16:56.478Z","step":"query_sqlite_memory","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:56.480Z","type":"step","phase":"finished","step":"query_sqlite_memory","status":"done"}
+{"at":"2026-12-12T02:16:56.483Z","type":"step","phase":"scheduled","step":"recommend_next_actions"}
+{"at":"2026-12-12T02:16:56.485Z","type":"step","phase":"running","step":"recommend_next_actions"}
+{"at":"2026-12-12T02:16:56.494Z","step":"recommend_next_actions","type":"need","phase":"request","artifact":"sqlite_insights","artifact_detail":"sqlite_insights target=out/sqlite_insights.yaml"}
+{"at":"2026-12-12T02:16:56.497Z","step":"recommend_next_actions","type":"need","phase":"resolved","artifact":"sqlite_insights","artifact_detail":"sqlite_insights target=out/sqlite_insights.yaml","value_summary":{"kind":"object","count":7}}
+{"at":"2026-12-12T02:16:56.499Z","step":"recommend_next_actions","type":"need","phase":"request","artifact":"contact_ledger","artifact_detail":"contact_ledger target=out/contact_ledger.base.yaml"}
+{"at":"2026-12-12T02:16:56.502Z","step":"recommend_next_actions","type":"need","phase":"resolved","artifact":"contact_ledger","artifact_detail":"contact_ledger target=out/contact_ledger.base.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.505Z","step":"recommend_next_actions","type":"need","phase":"request","artifact":"review_decisions","artifact_detail":"review_decisions target=out/review_decisions.yaml"}
+{"at":"2026-12-12T02:16:56.508Z","step":"recommend_next_actions","type":"need","phase":"resolved","artifact":"review_decisions","artifact_detail":"review_decisions target=out/review_decisions.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.511Z","step":"recommend_next_actions","type":"make","phase":"request","artifact":"next_actions","artifact_detail":"next_actions target=out/next_actions.yaml","value_summary":{"kind":"object","count":7}}
+{"at":"2026-12-12T02:16:56.513Z","step":"recommend_next_actions","type":"make","phase":"written","artifact":"next_actions","artifact_detail":"next_actions target=out/next_actions.yaml","value_summary":{"kind":"object","count":7}}
+{"at":"2026-12-12T02:16:56.517Z","step":"recommend_next_actions","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:56.520Z","type":"step","phase":"finished","step":"recommend_next_actions","status":"done"}
+{"at":"2026-12-12T02:16:56.523Z","type":"step","phase":"scheduled","step":"plan_research_requests"}
+{"at":"2026-12-12T02:16:56.525Z","type":"step","phase":"running","step":"plan_research_requests"}
+{"at":"2026-12-12T02:16:56.545Z","step":"plan_research_requests","type":"need","phase":"request","artifact":"contact_ledger","artifact_detail":"contact_ledger target=out/contact_ledger.base.yaml"}
+{"at":"2026-12-12T02:16:56.549Z","step":"plan_research_requests","type":"need","phase":"resolved","artifact":"contact_ledger","artifact_detail":"contact_ledger target=out/contact_ledger.base.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.552Z","step":"plan_research_requests","type":"need","phase":"request","artifact":"audience_profiles","artifact_detail":"audience_profiles target=out/audience_profiles.yaml"}
+{"at":"2026-12-12T02:16:56.554Z","step":"plan_research_requests","type":"need","phase":"resolved","artifact":"audience_profiles","artifact_detail":"audience_profiles target=out/audience_profiles.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.557Z","step":"plan_research_requests","type":"need","phase":"request","artifact":"next_actions","artifact_detail":"next_actions target=out/next_actions.yaml"}
+{"at":"2026-12-12T02:16:56.561Z","step":"plan_research_requests","type":"need","phase":"resolved","artifact":"next_actions","artifact_detail":"next_actions target=out/next_actions.yaml","value_summary":{"kind":"object","count":7}}
+{"at":"2026-12-12T02:16:56.564Z","step":"plan_research_requests","type":"make","phase":"request","artifact":"research_requests","artifact_detail":"research_requests target=out/research_requests.yaml","value_summary":{"kind":"object","count":8}}
+{"at":"2026-12-12T02:16:56.567Z","step":"plan_research_requests","type":"make","phase":"written","artifact":"research_requests","artifact_detail":"research_requests target=out/research_requests.yaml","value_summary":{"kind":"object","count":8}}
+{"at":"2026-12-12T02:16:56.570Z","step":"plan_research_requests","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:56.574Z","type":"step","phase":"finished","step":"plan_research_requests","status":"done"}
+{"at":"2026-12-12T02:16:56.577Z","type":"step","phase":"scheduled","step":"fetch_research"}
+{"at":"2026-12-12T02:16:56.580Z","type":"step","phase":"running","step":"fetch_research"}
+{"at":"2026-12-12T02:16:56.747Z","step":"fetch_research","type":"need","phase":"request","artifact":"research_requests","artifact_detail":"research_requests target=out/research_requests.yaml"}
+{"at":"2026-12-12T02:16:56.750Z","step":"fetch_research","type":"need","phase":"resolved","artifact":"research_requests","artifact_detail":"research_requests target=out/research_requests.yaml","value_summary":{"kind":"object","count":8}}
+{"at":"2026-12-12T02:16:56.754Z","step":"fetch_research","type":"make","phase":"request","artifact":"research_results","artifact_detail":"research_results target=out/research_results.yaml","value_summary":{"kind":"object","count":7}}
+{"at":"2026-12-12T02:16:56.757Z","step":"fetch_research","type":"make","phase":"written","artifact":"research_results","artifact_detail":"research_results target=out/research_results.yaml","value_summary":{"kind":"object","count":7}}
+{"at":"2026-12-12T02:16:56.760Z","step":"fetch_research","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:56.764Z","type":"step","phase":"finished","step":"fetch_research","status":"done"}
+{"at":"2026-12-12T02:16:56.767Z","type":"step","phase":"scheduled","step":"extract_targets"}
+{"at":"2026-12-12T02:16:56.770Z","type":"step","phase":"scheduled","step":"enrich_drafts_with_research"}
+{"at":"2026-12-12T02:16:56.773Z","type":"step","phase":"running","step":"extract_targets"}
+{"at":"2026-12-12T02:16:56.799Z","step":"extract_targets","type":"need","phase":"request","artifact":"research_results","artifact_detail":"research_results target=out/research_results.yaml"}
+{"at":"2026-12-12T02:16:56.803Z","step":"extract_targets","type":"need","phase":"resolved","artifact":"research_results","artifact_detail":"research_results target=out/research_results.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.806Z","step":"extract_targets","type":"need","phase":"request","artifact":"audience_profiles","artifact_detail":"audience_profiles target=out/audience_profiles.yaml"}
+{"at":"2026-12-12T02:16:56.810Z","step":"extract_targets","type":"need","phase":"resolved","artifact":"audience_profiles","artifact_detail":"audience_profiles target=out/audience_profiles.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.813Z","type":"step","phase":"running","step":"enrich_drafts_with_research"}
+{"at":"2026-12-12T02:16:56.829Z","step":"enrich_drafts_with_research","type":"need","phase":"request","artifact":"research_results","artifact_detail":"research_results target=out/research_results.yaml"}
+{"at":"2026-12-12T02:16:56.832Z","step":"enrich_drafts_with_research","type":"need","phase":"resolved","artifact":"research_results","artifact_detail":"research_results target=out/research_results.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.836Z","step":"extract_targets","type":"make","phase":"request","artifact":"target_candidates","artifact_detail":"target_candidates target=out/target_candidates.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.840Z","step":"extract_targets","type":"make","phase":"written","artifact":"target_candidates","artifact_detail":"target_candidates target=out/target_candidates.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.844Z","step":"extract_targets","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:56.847Z","step":"enrich_drafts_with_research","type":"need","phase":"request","artifact":"message_drafts","artifact_detail":"message_drafts target=out/message_drafts.yaml"}
+{"at":"2026-12-12T02:16:56.851Z","step":"enrich_drafts_with_research","type":"need","phase":"resolved","artifact":"message_drafts","artifact_detail":"message_drafts target=out/message_drafts.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.854Z","step":"enrich_drafts_with_research","type":"need","phase":"request","artifact":"review_decisions","artifact_detail":"review_decisions target=out/review_decisions.yaml"}
+{"at":"2026-12-12T02:16:56.858Z","step":"enrich_drafts_with_research","type":"need","phase":"resolved","artifact":"review_decisions","artifact_detail":"review_decisions target=out/review_decisions.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.862Z","step":"enrich_drafts_with_research","type":"make","phase":"request","artifact":"enriched_drafts","artifact_detail":"enriched_drafts target=out/enriched_drafts.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.866Z","step":"enrich_drafts_with_research","type":"make","phase":"written","artifact":"enriched_drafts","artifact_detail":"enriched_drafts target=out/enriched_drafts.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.869Z","step":"enrich_drafts_with_research","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:56.874Z","type":"step","phase":"finished","step":"extract_targets","status":"done"}
+{"at":"2026-12-12T02:16:56.878Z","type":"step","phase":"scheduled","step":"qualify_targets"}
+{"at":"2026-12-12T02:16:56.882Z","type":"step","phase":"finished","step":"enrich_drafts_with_research","status":"done"}
+{"at":"2026-12-12T02:16:56.886Z","type":"step","phase":"running","step":"qualify_targets"}
+{"at":"2026-12-12T02:16:56.894Z","step":"qualify_targets","type":"need","phase":"request","artifact":"target_candidates","artifact_detail":"target_candidates target=out/target_candidates.yaml"}
+{"at":"2026-12-12T02:16:56.898Z","step":"qualify_targets","type":"need","phase":"resolved","artifact":"target_candidates","artifact_detail":"target_candidates target=out/target_candidates.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.901Z","step":"qualify_targets","type":"make","phase":"request","artifact":"qualified_targets","artifact_detail":"qualified_targets target=out/qualified_targets.yaml","value_summary":{"kind":"object","count":4}}
+{"at":"2026-12-12T02:16:56.905Z","step":"qualify_targets","type":"make","phase":"written","artifact":"qualified_targets","artifact_detail":"qualified_targets target=out/qualified_targets.yaml","value_summary":{"kind":"object","count":4}}
+{"at":"2026-12-12T02:16:56.910Z","step":"qualify_targets","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:56.914Z","type":"step","phase":"finished","step":"qualify_targets","status":"done"}
+{"at":"2026-12-12T02:16:56.918Z","type":"step","phase":"scheduled","step":"merge_qualified_targets_into_contact_ledger"}
+{"at":"2026-12-12T02:16:56.922Z","type":"step","phase":"scheduled","step":"plan_contact_discovery"}
+{"at":"2026-12-12T02:16:56.926Z","type":"step","phase":"running","step":"plan_contact_discovery"}
+{"at":"2026-12-12T02:16:56.939Z","step":"plan_contact_discovery","type":"need","phase":"request","artifact":"qualified_targets","artifact_detail":"qualified_targets target=out/qualified_targets.yaml"}
+{"at":"2026-12-12T02:16:56.943Z","step":"plan_contact_discovery","type":"need","phase":"resolved","artifact":"qualified_targets","artifact_detail":"qualified_targets target=out/qualified_targets.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.948Z","type":"step","phase":"running","step":"merge_qualified_targets_into_contact_ledger"}
+{"at":"2026-12-12T02:16:56.959Z","step":"merge_qualified_targets_into_contact_ledger","type":"need","phase":"request","artifact":"contact_ledger","artifact_detail":"contact_ledger target=out/contact_ledger.base.yaml"}
+{"at":"2026-12-12T02:16:56.964Z","step":"merge_qualified_targets_into_contact_ledger","type":"need","phase":"resolved","artifact":"contact_ledger","artifact_detail":"contact_ledger target=out/contact_ledger.base.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.968Z","step":"plan_contact_discovery","type":"make","phase":"request","artifact":"contact_discovery_requests","artifact_detail":"contact_discovery_requests target=out/contact_discovery_requests.yaml","value_summary":{"kind":"object","count":4}}
+{"at":"2026-12-12T02:16:56.972Z","step":"plan_contact_discovery","type":"make","phase":"written","artifact":"contact_discovery_requests","artifact_detail":"contact_discovery_requests target=out/contact_discovery_requests.yaml","value_summary":{"kind":"object","count":4}}
+{"at":"2026-12-12T02:16:56.976Z","step":"plan_contact_discovery","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:56.981Z","step":"merge_qualified_targets_into_contact_ledger","type":"need","phase":"request","artifact":"qualified_targets","artifact_detail":"qualified_targets target=out/qualified_targets.yaml"}
+{"at":"2026-12-12T02:16:56.985Z","step":"merge_qualified_targets_into_contact_ledger","type":"need","phase":"resolved","artifact":"qualified_targets","artifact_detail":"qualified_targets target=out/qualified_targets.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.989Z","step":"merge_qualified_targets_into_contact_ledger","type":"make","phase":"request","artifact":"contact_ledger_with_targets","artifact_detail":"contact_ledger_with_targets target=out/contact_ledger.targets.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.994Z","step":"merge_qualified_targets_into_contact_ledger","type":"make","phase":"written","artifact":"contact_ledger_with_targets","artifact_detail":"contact_ledger_with_targets target=out/contact_ledger.targets.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:56.999Z","step":"merge_qualified_targets_into_contact_ledger","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:57.004Z","type":"step","phase":"finished","step":"plan_contact_discovery","status":"done"}
+{"at":"2026-12-12T02:16:57.009Z","type":"step","phase":"finished","step":"merge_qualified_targets_into_contact_ledger","status":"done"}
+{"at":"2026-12-12T02:16:57.014Z","type":"step","phase":"scheduled","step":"fetch_contact_pages"}
+{"at":"2026-12-12T02:16:57.019Z","type":"step","phase":"running","step":"fetch_contact_pages"}
+{"at":"2026-12-12T02:16:57.043Z","step":"fetch_contact_pages","type":"need","phase":"request","artifact":"contact_discovery_requests","artifact_detail":"contact_discovery_requests target=out/contact_discovery_requests.yaml"}
+{"at":"2026-12-12T02:16:57.049Z","step":"fetch_contact_pages","type":"need","phase":"resolved","artifact":"contact_discovery_requests","artifact_detail":"contact_discovery_requests target=out/contact_discovery_requests.yaml","value_summary":{"kind":"object","count":4}}
+{"at":"2026-12-12T02:16:57.053Z","step":"fetch_contact_pages","type":"make","phase":"request","artifact":"contact_page_results","artifact_detail":"contact_page_results target=out/contact_page_results.yaml","value_summary":{"kind":"object","count":8}}
+{"at":"2026-12-12T02:16:57.058Z","step":"fetch_contact_pages","type":"make","phase":"written","artifact":"contact_page_results","artifact_detail":"contact_page_results target=out/contact_page_results.yaml","value_summary":{"kind":"object","count":8}}
+{"at":"2026-12-12T02:16:57.063Z","step":"fetch_contact_pages","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:57.068Z","type":"step","phase":"finished","step":"fetch_contact_pages","status":"done"}
+{"at":"2026-12-12T02:16:57.073Z","type":"step","phase":"scheduled","step":"merge_contact_page_results_into_contact_ledger"}
+{"at":"2026-12-12T02:16:57.078Z","type":"step","phase":"running","step":"merge_contact_page_results_into_contact_ledger"}
+{"at":"2026-12-12T02:16:57.097Z","step":"merge_contact_page_results_into_contact_ledger","type":"need","phase":"request","artifact":"contact_ledger_with_targets","artifact_detail":"contact_ledger_with_targets target=out/contact_ledger.targets.yaml"}
+{"at":"2026-12-12T02:16:57.103Z","step":"merge_contact_page_results_into_contact_ledger","type":"need","phase":"resolved","artifact":"contact_ledger_with_targets","artifact_detail":"contact_ledger_with_targets target=out/contact_ledger.targets.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:57.108Z","step":"merge_contact_page_results_into_contact_ledger","type":"need","phase":"request","artifact":"contact_page_results","artifact_detail":"contact_page_results target=out/contact_page_results.yaml"}
+{"at":"2026-12-12T02:16:57.112Z","step":"merge_contact_page_results_into_contact_ledger","type":"need","phase":"resolved","artifact":"contact_page_results","artifact_detail":"contact_page_results target=out/contact_page_results.yaml","value_summary":{"kind":"object","count":8}}
+{"at":"2026-12-12T02:16:57.118Z","step":"merge_contact_page_results_into_contact_ledger","type":"make","phase":"request","artifact":"contact_ledger_enriched","artifact_detail":"contact_ledger_enriched target=out/contact_ledger.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:57.123Z","step":"merge_contact_page_results_into_contact_ledger","type":"make","phase":"written","artifact":"contact_ledger_enriched","artifact_detail":"contact_ledger_enriched target=out/contact_ledger.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:57.128Z","step":"merge_contact_page_results_into_contact_ledger","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:57.134Z","type":"step","phase":"finished","step":"merge_contact_page_results_into_contact_ledger","status":"done"}
+{"at":"2026-12-12T02:16:57.139Z","type":"step","phase":"scheduled","step":"write_review_packet"}
+{"at":"2026-12-12T02:16:57.145Z","type":"step","phase":"running","step":"write_review_packet"}
+{"at":"2026-12-12T02:16:57.215Z","step":"write_review_packet","type":"need","phase":"request","artifact":"source_material","artifact_detail":"source_material target=out/source_material.yaml"}
+{"at":"2026-12-12T02:16:57.221Z","step":"write_review_packet","type":"need","phase":"resolved","artifact":"source_material","artifact_detail":"source_material target=out/source_material.yaml","value_summary":{"kind":"object","count":10}}
+{"at":"2026-12-12T02:16:57.227Z","step":"write_review_packet","type":"need","phase":"request","artifact":"audience_suggestions","artifact_detail":"audience_suggestions target=out/audience_suggestions.yaml"}
+{"at":"2026-12-12T02:16:57.232Z","step":"write_review_packet","type":"need","phase":"resolved","artifact":"audience_suggestions","artifact_detail":"audience_suggestions target=out/audience_suggestions.yaml","value_summary":{"kind":"object","count":7}}
+{"at":"2026-12-12T02:16:57.238Z","step":"write_review_packet","type":"need","phase":"request","artifact":"audience_profiles","artifact_detail":"audience_profiles target=out/audience_profiles.yaml"}
+{"at":"2026-12-12T02:16:57.243Z","step":"write_review_packet","type":"need","phase":"resolved","artifact":"audience_profiles","artifact_detail":"audience_profiles target=out/audience_profiles.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:57.248Z","step":"write_review_packet","type":"need","phase":"request","artifact":"contact_ledger_enriched","artifact_detail":"contact_ledger_enriched target=out/contact_ledger.yaml"}
+{"at":"2026-12-12T02:16:57.253Z","step":"write_review_packet","type":"need","phase":"resolved","artifact":"contact_ledger_enriched","artifact_detail":"contact_ledger_enriched target=out/contact_ledger.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:57.258Z","step":"write_review_packet","type":"need","phase":"request","artifact":"message_drafts","artifact_detail":"message_drafts target=out/message_drafts.yaml"}
+{"at":"2026-12-12T02:16:57.264Z","step":"write_review_packet","type":"need","phase":"resolved","artifact":"message_drafts","artifact_detail":"message_drafts target=out/message_drafts.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:57.269Z","step":"write_review_packet","type":"need","phase":"request","artifact":"review_decisions","artifact_detail":"review_decisions target=out/review_decisions.yaml"}
+{"at":"2026-12-12T02:16:57.274Z","step":"write_review_packet","type":"need","phase":"resolved","artifact":"review_decisions","artifact_detail":"review_decisions target=out/review_decisions.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:57.279Z","step":"write_review_packet","type":"need","phase":"request","artifact":"outreach_log","artifact_detail":"outreach_log target=out/outreach_log.yaml"}
+{"at":"2026-12-12T02:16:57.286Z","step":"write_review_packet","type":"need","phase":"resolved","artifact":"outreach_log","artifact_detail":"outreach_log target=out/outreach_log.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:57.291Z","step":"write_review_packet","type":"need","phase":"request","artifact":"sqlite_load_report","artifact_detail":"sqlite_load_report target=out/sqlite_load_report.yaml"}
+{"at":"2026-12-12T02:16:57.296Z","step":"write_review_packet","type":"need","phase":"resolved","artifact":"sqlite_load_report","artifact_detail":"sqlite_load_report target=out/sqlite_load_report.yaml","value_summary":{"kind":"object","count":9}}
+{"at":"2026-12-12T02:16:57.302Z","step":"write_review_packet","type":"need","phase":"request","artifact":"next_actions","artifact_detail":"next_actions target=out/next_actions.yaml"}
+{"at":"2026-12-12T02:16:57.307Z","step":"write_review_packet","type":"need","phase":"resolved","artifact":"next_actions","artifact_detail":"next_actions target=out/next_actions.yaml","value_summary":{"kind":"object","count":7}}
+{"at":"2026-12-12T02:16:57.313Z","step":"write_review_packet","type":"need","phase":"request","artifact":"research_requests","artifact_detail":"research_requests target=out/research_requests.yaml"}
+{"at":"2026-12-12T02:16:57.318Z","step":"write_review_packet","type":"need","phase":"resolved","artifact":"research_requests","artifact_detail":"research_requests target=out/research_requests.yaml","value_summary":{"kind":"object","count":8}}
+{"at":"2026-12-12T02:16:57.324Z","step":"write_review_packet","type":"need","phase":"request","artifact":"research_results","artifact_detail":"research_results target=out/research_results.yaml"}
+{"at":"2026-12-12T02:16:57.329Z","step":"write_review_packet","type":"need","phase":"resolved","artifact":"research_results","artifact_detail":"research_results target=out/research_results.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:57.335Z","step":"write_review_packet","type":"need","phase":"request","artifact":"target_candidates","artifact_detail":"target_candidates target=out/target_candidates.yaml"}
+{"at":"2026-12-12T02:16:57.341Z","step":"write_review_packet","type":"need","phase":"resolved","artifact":"target_candidates","artifact_detail":"target_candidates target=out/target_candidates.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:57.346Z","step":"write_review_packet","type":"need","phase":"request","artifact":"qualified_targets","artifact_detail":"qualified_targets target=out/qualified_targets.yaml"}
+{"at":"2026-12-12T02:16:57.352Z","step":"write_review_packet","type":"need","phase":"resolved","artifact":"qualified_targets","artifact_detail":"qualified_targets target=out/qualified_targets.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:57.358Z","step":"write_review_packet","type":"need","phase":"request","artifact":"contact_page_results","artifact_detail":"contact_page_results target=out/contact_page_results.yaml"}
+{"at":"2026-12-12T02:16:57.363Z","step":"write_review_packet","type":"need","phase":"resolved","artifact":"contact_page_results","artifact_detail":"contact_page_results target=out/contact_page_results.yaml","value_summary":{"kind":"object","count":8}}
+{"at":"2026-12-12T02:16:57.369Z","step":"write_review_packet","type":"need","phase":"request","artifact":"enriched_drafts","artifact_detail":"enriched_drafts target=out/enriched_drafts.yaml"}
+{"at":"2026-12-12T02:16:57.375Z","step":"write_review_packet","type":"need","phase":"resolved","artifact":"enriched_drafts","artifact_detail":"enriched_drafts target=out/enriched_drafts.yaml","value_summary":{"kind":"object","count":5}}
+{"at":"2026-12-12T02:16:57.381Z","step":"write_review_packet","type":"make","phase":"request","artifact":"review_packet","artifact_detail":"review_packet target=out/review_packet.md","value_summary":{"kind":"string","bytes":16771}}
+{"at":"2026-12-12T02:16:57.387Z","step":"write_review_packet","type":"make","phase":"written","artifact":"review_packet","artifact_detail":"review_packet target=out/review_packet.md","value_summary":{"kind":"string","bytes":16771}}
+{"at":"2026-12-12T02:16:57.393Z","step":"write_review_packet","type":"step","phase":"done"}
+{"at":"2026-12-12T02:16:57.399Z","type":"step","phase":"finished","step":"write_review_packet","status":"done"}

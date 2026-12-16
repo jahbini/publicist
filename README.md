@@ -1,162 +1,212 @@
-# Publicist Pipeline
+# publicist2 — the publicist, on the octopus runner
 
-This repository is a Memo-driven pipeline workspace for building AI-assisted workflows without giving the agent direct operational power.
+This is the **up-to-date publicist**: the publicist campaigns rebuilt on the
+fused `pipe_ui_runner` octopus node from `@jahbini/pipeline`, replacing the
+old forked runner in `~/claude_zone/publicist`. See
+[`GPT/publicist_draft_agent/octopus_migration.md`](GPT/publicist_draft_agent/octopus_migration.md)
+for what moved and how it's wired.
 
-The current primary example is `publicist_draft_agent`, a draft-first publicist system that can:
-- read campaign source text from a selected workspace
-- generate audience suggestions, target candidates, and reviewed draft messages
-- preserve human review decisions and manual edits across reruns
-- run controlled, approved research steps
-- track manual outreach status without sending anything automatically
+- **Recipe** `config/publicist_draft_agent.yaml` (22 steps, campaign-neutral);
+  steps in `scripts/publicist/`; sqlite schema in `db/publicist/`.
+- **Pipes** (each a campaign under `pipes/<name>/`, differing only in
+  `override.yaml` + `source/`):
+  - `rankin` — Doug Rankin "Island Paintings Project" (the live campaign; a
+    pipe now, not the repo root)
+  - `celarien` — Celarien Resonance Studio
+  - `spacestruts` — SpaceStruts Orbital Frames
+  - `nobody`, `publicist` — placeholder / template
+  - `chat-notes` — `chat_notes_ite` KAG ingest (deferred)
+  - `sample` — the shipped model-free test pipeline
 
-## Intent
+Run one headless: `cd pipes/rankin && PIPELINE_RUN=1 npx pipeline`
+(produces `out/review_packet.md`). Or `npm run ui` and pick a pipe.
 
-The important design boundary in this repo is the combination of the pipeline runner and `Memo`.
+The runner comes straight from the published `@jahbini/pipeline`
+(`run-first.sh` installs it); no local symlink or checkout is required.
 
-`pipeline_runner.coffee` is the execution layer. It loads a top-level recipe from `config/`, expands it into `experiment.yaml`, schedules steps, and materializes declared artifacts.
+---
 
-`Memo` is the control boundary. Steps do not talk directly to the OS, browser, or external systems as an agent shortcut. Instead they:
-- read declared inputs through Memo-backed artifacts
-- write declared outputs through Memo-backed artifacts
-- rely on meta devices for durable file materialization
+The rest of this file is the generic `pipeline-pipes` starter documentation.
 
-That keeps state explicit, replayable, and reviewable.
+## pipeline-pipes
 
-In practice:
-- recipe code lives under shared repo `EXEC`
-- run state and artifacts live under active workspace `CWD`
-- steps are expected to use declared `needs` and `makes`
-- human review can edit selected artifacts in place, and later steps preserve those edits when ids and source hashes still match
+A multi-pipe starter for [`@jahbini/pipeline`](https://github.com/jahbini/pipeline).
+Sister project to [`pipeline-demo`](https://github.com/jahbini/pipeline-demo):
+where pipeline-demo is one project = one pipeline, **pipeline-pipes is
+one project with a shared model + many applications**.
 
-## Workspace Model
-
-This repo distinguishes two locations:
-
-- `EXEC`: the shared code root for recipes, agents, runner, UI server, and docs
-- `CWD`: the active campaign workspace, usually under `pipes/<campaign>`
-
-For the publicist workflow, source input and outputs are workspace-local:
-
-- `source/publicist_source.txt`
-- `source/publicist_campaign.yaml`
-- `out/*.yaml`
-- `out/review_packet.md`
-- `runtime/publicist.sqlite`
-
-This means one shared system can run many separate campaign workspaces without duplicating code.
-
-## Setting Up A New Pipe
-
-To create a new campaign workspace:
-
-1. Create a new directory under `pipes/`.
-2. Add `source/publicist_source.txt`.
-3. Optionally add `source/publicist_campaign.yaml`.
-4. Run the top-level recipe `publicist_draft_agent` from that workspace.
-
-Minimal example:
-
-```text
-pipes/mycampaign/
-  source/
-    publicist_source.txt
-    publicist_campaign.yaml
+```
+pipeline-pipes/
+  build/           ← shared model lives here (downloaded once, quantized once)
+  .venv/           ← shared Python venv (created once)
+  pipes/
+    sample/        ← one application — its own override, state, logs
+      override.yaml
+      .venv → ../../.venv
+    my_lora_run/   ← another application — its own override, etc.
+      ...
 ```
 
-Suggested starter source file:
+Each pipe is its own working directory: separate `state/`, `logs/`,
+`out/`. The model in `build/` is shared. The Python venv in `.venv/`
+is shared (each pipe symlinks to it). The UI is served by the
+`@jahbini/pipeline` package — there is no project-owned UI server to
+maintain.
 
-```text
-Describe this campaign here.
+## Prerequisites
+
+- **Node 20+**
+- **Python 3.10+** (for MLX)
+- **macOS with Apple Silicon** (MLX is ARM-only)
+- **~10 GB free disk** if you'll download a real model
+
+## First run, in two commands
+
+```sh
+git clone https://github.com/jahbini/pipeline-pipes my-project
+cd my-project
+./run-first.sh
 ```
 
-Suggested starter campaign config:
+`run-first.sh` installs the runner (pinned to `@jahbini/pipeline`
+**^1.0.0**), creates the shared `.venv` with MLX, and scaffolds
+`pipes/sample/` (a working application that runs the shipped `test`
+pipeline). After it finishes, four entry points are available:
+
+| command | what it does |
+|--|--|
+| `npm run model -- Qwen/Qwen3-4B-Instruct-2507` | Runs the shipped `download_model` recipe headless: fetches the model + quantizes it into `build/model/` and `build/model4/`. Self-contained — no further HF traffic to use it. |
+| `cd pipes/sample && PIPELINE_RUN=1 npx pipeline` | Runs the sample pipe **headless** — the 9-step test pipeline, no model required. `PIPELINE_RUN=1` uses the recipe named in that pipe's `override.yaml`. Ends with the `step9_handoff` banner. |
+| `npm run pipe:new my_experiment [pipeline-name]` | Scaffolds a new pipe under `pipes/<name>/` with a symlink to the shared venv and a fresh `override.yaml`. Default pipeline is `test`. |
+| `npm run ui` | Boots the fused UI + runner node on `http://127.0.0.1:4300` (set `UI_PORT` to change). The pipe-switcher lists every pipe under `pipes/`; picking one re-points the node at that pipe as its working directory. |
+
+## Headless vs the UI
+
+A recipe runs one of two ways:
+
+- **Headless** — `PIPELINE_RUN=1 npx pipeline` (recipe from `override.yaml`)
+  or `PIPELINE_RUN=<recipe> npx pipeline`. The runner executes to
+  completion and exits. This is what `npm run model` and per-pipe runs
+  use; good for scripts and CI.
+- **Interactive** — `npm run ui` boots the one fused node (UI service +
+  DAG runner in a single process, sharing an in-process memo). Open the
+  browser, use the pipe-switcher to select a pipe, and Run; it executes
+  in-process and streams steps/logs/outputs live.
+
+## Workflow
+
+A typical session:
+
+```sh
+# 1. Bootstrap once.
+./run-first.sh
+
+# 2. Get a model into shared build/ (one-time, ~5 min for a 4B model).
+npm run model -- Qwen/Qwen3-4B-Instruct-2507
+
+# 3. Spin up an application.
+npm run pipe:new diary_experiment diary_ite
+# (creates pipes/diary_experiment/override.yaml with pipeline: diary_ite)
+
+# 4. Run it (headless).
+cd pipes/diary_experiment && PIPELINE_RUN=1 npx pipeline
+
+# 5. Spin up another — uses the same model & venv.
+cd ../..
+npm run pipe:new lora_experiment lora_ite
+cd pipes/lora_experiment && PIPELINE_RUN=1 npx pipeline
+```
+
+Each pipe accumulates its own `state/`, `logs/`, `out/`, `runtime.sqlite`
+— all gitignored. The pipe directory (`pipes/<name>/override.yaml`) is
+the one thing worth committing per pipe, alongside any pipe-specific
+scripts you write.
+
+## How `npm run model` actually works
+
+`npm run model -- <org/name>` is a thin shell wrapper. It writes
+`override.yaml` at the project root selecting `pipeline: download_model`
+and naming the model, then runs the recipe headless
+(`PIPELINE_RUN=download_model npx pipeline`). The work happens inside
+the runner's shipped `download_model` recipe (two steps:
+`download_model` → `quantize_model`).
+
+The recipe-based approach matters because:
+
+1. **No HF-cache surprises.** A raw `huggingface-cli download` can leave
+   the local directory holding cache symlinks that need network to
+   resolve later. The recipe's `quantize_model` step runs
+   `mlx_lm.convert`, producing a self-contained MLX directory
+   (`build/model4`) with real weight files — load it offline forever.
+2. **Customizable via override.yaml.** Open the generated
+   `override.yaml`; tweak `q_bits`, `download_dir`, `quantized_dir`, or
+   set `skip_quantize: true` for the raw download only.
+3. **Restartable.** If the download is interrupted, `restart_here` works
+   just like for any other pipeline step.
+
+By hand, the same thing:
+
+```sh
+cat > override.yaml <<EOF
+pipeline: download_model
+download_model:
+  model: Qwen/Qwen3-4B-Instruct-2507
+EOF
+PIPELINE_RUN=download_model npx pipeline
+```
+
+Any existing project-root `override.yaml` is backed up to
+`override.yaml.YYYY-MM-DD_HH-MM-SS.bak` before the wrapper replaces it.
+Per-pipe override files under `pipes/*/` are untouched.
+
+## Using the shared model in a pipe
+
+Pipes are working dirs *under* the project root. Inside
+`pipes/<name>/override.yaml`, a relative path to the quantized model:
 
 ```yaml
-priority_audiences:
-  - technical_press
-  - industry_partners
-  - research_labs
-  - pilot_customers
+pipeline: diary_ite
+
+quantize_model:
+  quantized_model_dir: ../../build/model4
 ```
 
-Then run from the workspace:
+The `../../` walks up out of `pipes/<name>/` to the project root, then
+into `build/model4/`. Every pipe sees the same model.
 
-```bash
-cd pipes/mycampaign
-printf 'pipeline: publicist_draft_agent\n' > override.yaml
-coffee ../../pipeline_runner.coffee
+## Customizing the UI
+
+The UI is served by `@jahbini/pipeline` (the fused `pipe_ui_runner`
+node) — nothing to copy into your project. To add project-specific
+panels or routes, drop a `ui/project.coffee` plugin in the project
+root; the package mounts its routes and panels alongside the shared
+shell. The pipe-switcher drives each pipe by re-pointing the fused node
+at `pipes/<name>/` as its working directory (the `/pipe/<name>`
+deep-link), so one running node serves whichever pipe you select.
+
+## Resetting
+
+```sh
+npm run clean    # wipes .venv, build/*, every pipe's runtime artifacts
+./run-first.sh
 ```
 
-Expected outputs will appear in:
+`npm run clean` does NOT remove `pipes/<name>/override.yaml` or custom
+scripts under `pipes/<name>/scripts/` — those are content, not cache.
 
-```text
-out/source_material.yaml
-out/audience_profiles.yaml
-out/contact_ledger.yaml
-out/message_drafts.yaml
-out/review_decisions.yaml
-out/outreach_log.yaml
-out/review_packet.md
-```
+## Relation to pipeline-demo
 
-If you use the local UI:
-- the UI server code still runs from shared `EXEC`
-- the active pipe determines `CWD`
-- the UI should read and write source files and artifacts in the active workspace only
+| | pipeline-demo | pipeline-pipes |
+|--|--|--|
+| Shape | one project, one pipeline | one project, many applications |
+| Model | not required | shared `build/`, downloaded once |
+| State | at project root | per-pipe under `pipes/<name>/` |
+| Use case | "kick the tires" on the runner | iterate on multiple experiments against one model |
 
-## Recipes
+Start with pipeline-demo if you're new to the runner; graduate to
+pipeline-pipes when you have a model and want to run several
+experiments side-by-side.
 
-Recipes are top-level YAML files in `config/`.
+## License
 
-The publicist recipe is:
-
-- `config/publicist_draft_agent.yaml`
-
-That recipe is intentionally additive and review-oriented. It is designed to:
-- avoid changing other pipelines
-- avoid direct send behavior
-- keep human approval visible in artifacts and UI
-
-## GPT Working Memory
-
-The `GPT/` subdirectory is assistant-owned working memory for Codex and future pipeline work.
-
-It is not meant to be product output. It exists so Codex can recover important local knowledge quickly, especially when a pipeline has:
-- step contracts
-- proven invariants
-- workspace rules
-- known failure modes
-
-For the publicist workflow, the most useful files are under:
-
-- `GPT/publicist_draft_agent/`
-
-Those notes describe:
-- recipe intent
-- `EXEC` vs `CWD`
-- step-specific preservation rules
-- common regressions and how to diagnose them
-
-If a future Codex session seems to be missing pipeline context, `GPT/` is the first place it should look.
-
-## Related Files
-
-- `pipeline_runner.coffee`: runner and Memo integration
-- `ui_server.coffee`: local UI server
-- `ui/`: browser UI
-- `docs/publicist_workspaces.md`: workspace-specific publicist notes
-- `docs/agents.md`: agent-layer boundary and intent
-
-## Practical Rule
-
-If you are extending this repo, prefer:
-- new declared artifacts
-- normal pipeline steps
-- UI-only human controls
-- preservation of human-edited files
-
-Avoid:
-- bypassing Memo
-- hidden side effects
-- shared root outputs for workspace-specific campaigns
-- automatic send behavior
+ISC.
