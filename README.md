@@ -1,8 +1,8 @@
-# publicist2 — the publicist, on the octopus runner
+# publicist — on the octopus runner
 
-This is the **up-to-date publicist**: the publicist campaigns rebuilt on the
-fused `pipe_ui_runner` octopus node from `@jahbini/pipeline`, replacing the
-old forked runner in `~/claude_zone/publicist`. See
+This is the publicist: campaigns run on the fused `pipe_ui_runner` octopus
+node from `@jahbini/pipeline`. It was migrated in Dec 2026 from an older
+in-repo forked runner to this shared-runner / per-pipe layout. See
 [`GPT/publicist_draft_agent/octopus_migration.md`](GPT/publicist_draft_agent/octopus_migration.md)
 for what moved and how it's wired.
 
@@ -23,6 +23,108 @@ Run one headless: `cd pipes/rankin && PIPELINE_RUN=1 npx pipeline`
 
 The runner comes straight from the published `@jahbini/pipeline`
 (`run-first.sh` installs it); no local symlink or checkout is required.
+
+## Using the publicist
+
+The publicist turns a short campaign brief into **reviewed outreach drafts** —
+one draft per audience — plus a research/contact workflow. It is
+**draft-only by default: nothing is ever sent, posted, or (on a normal run)
+fetched from the network.** A human reviews everything before anything leaves
+the building.
+
+### What one run produces
+
+`publicist_draft_agent` (22 steps) reads the campaign inputs and writes
+artifacts to the pipe's `out/`. The chain, in plain terms:
+
+1. **load_material** — reads `source/publicist_source.txt`; its first ~4
+   sentences become the quoted "highlights" in every draft.
+2. **suggest_audiences / identify_audiences** — turn `priority_audiences`
+   (+ `audience_overrides`) from `source/publicist_campaign.yaml` into
+   audience profiles.
+3. **build_contact_ledger → draft_messages** — one reviewed outreach draft
+   per audience, with your signature and call-to-action.
+4. **init_review_decisions / init_outreach_log** — seed the human review +
+   outreach tracking state.
+5. **research / targets / contact-discovery** (`plan_research_requests`,
+   `fetch_research`, `extract_targets`, `qualify_targets`,
+   `plan_contact_discovery`, `fetch_contact_pages`, merges) — these only hit
+   the network for requests a human has explicitly **approved** (see below).
+6. **write_review_packet** — `out/review_packet.md`, the single human-facing
+   summary to read.
+
+Key outputs in `pipes/<name>/out/`:
+`review_packet.md` (read this first), `message_drafts.yaml` (the drafts),
+`contact_ledger.yaml`, `review_decisions.yaml`, `research_requests.yaml`,
+`target_candidates.yaml`, `outreach_log.yaml`.
+
+### Starting a new campaign
+
+```sh
+npm run pipe:new mycampaign publicist_draft_agent
+```
+
+Then edit three things under `pipes/mycampaign/`:
+
+- **`source/publicist_source.txt`** — the campaign brief, as prose. Lead with
+  strong sentences (the first ~4 are quoted verbatim as proof points). Do
+  *not* put `campaign:`/`brand:`/`city:` header lines here — set identity in
+  the override instead.
+- **`source/publicist_campaign.yaml`** — `priority_audiences:` (a list) and
+  optional `audience_overrides:` (per-audience `label` / `angle` /
+  `rationale`). One draft is produced per audience.
+- **`override.yaml`** — the human layer merged over the neutral recipe:
+
+  ```yaml
+  pipeline: publicist_draft_agent
+  run:
+    campaign_name: My Campaign
+    brand_name: My Brand
+    launch_city: Somewhere
+  load_material:
+    announcement_date: "2026-12-17"
+    review_goal: Prepare reviewed outreach drafts only.
+  draft_messages:
+    signature_name: "Your Name (you@example.com)"
+    call_to_action: "The specific thing you're asking recipients to do."
+  ```
+
+`pipes/rankin/` is the worked example — copy its shape. The recipe in
+`config/` stays campaign-neutral; everything campaign-specific lives in the
+pipe.
+
+### Running and reviewing
+
+- **Headless:** `cd pipes/mycampaign && PIPELINE_RUN=1 npx pipeline`, then read
+  `out/review_packet.md`.
+- **Interactive:** `npm run ui` → open http://127.0.0.1:4300 → pick the pipe in
+  the selector → **Run**. The custom publicist UI gives you:
+  - **Contact Folders** (`#contact-folders`) — one folder per contact/target
+    showing its research, review, discovery, draft, and outreach state
+    together. This is the main review surface.
+  - **Advanced / Raw** (`#advanced-raw`) — the raw artifact panes and campaign
+    setup (edit source, add audiences) for debugging and cross-checking.
+  The UI's edit/approve actions write back to the pipe's `out/*.yaml`
+  (review decisions, draft edits, research/discovery approvals, outreach log).
+
+### Draft-only safety and approving research
+
+`fetch_research` and `fetch_contact_pages` make **no network calls** unless a
+request in `out/research_requests.yaml` / `out/contact_discovery_requests.yaml`
+is explicitly marked `status: approved_for_research` **and** has a non-empty
+`allowed_domains:` list. First runs leave every request `planned_only`, so a
+clean run touches nothing external. Approve requests (via the UI or by editing
+the YAML) only when you want that specific, domain-limited fetch to happen.
+
+Human edits you make to `out/*.yaml` drafts survive re-runs: steps re-derive
+from the source only when the source hash changes, so re-running won't clobber
+your review edits.
+
+> **Running the UI by hand:** a pipe switch makes the node exit and relaunch,
+> which relies on a supervisor (launchd in production). Running `npm run ui`
+> directly has none, so use a respawn loop if you'll switch pipes, and make
+> sure a project-root `state/` directory exists (the switch writes
+> `state/current_pipe.txt`).
 
 ---
 
@@ -68,8 +170,8 @@ cd my-project
 ./run-first.sh
 ```
 
-`run-first.sh` installs the runner (pinned to `@jahbini/pipeline`
-**^1.0.0**), creates the shared `.venv` with MLX, and scaffolds
+`run-first.sh` installs the runner (`@jahbini/pipeline`, pinned as
+`github:jahbini/pipeline` in `package.json`), creates the shared `.venv` with MLX, and scaffolds
 `pipes/sample/` (a working application that runs the shipped `test`
 pipeline). After it finishes, four entry points are available:
 

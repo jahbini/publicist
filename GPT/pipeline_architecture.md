@@ -140,7 +140,7 @@ new_project/
     source/                     # whatever raw inputs the recipe needs
   override.yaml                 # bootstrap; recipe-scoped overrides
                                 #  graduate into override/<recipe>.yaml
-  package.json                  # dep: @jahbini/pipeline (github:…#semver:^1.0.0)
+  package.json                  # deps: @jahbini/pipeline (github:jahbini/pipeline), axios, cheerio
   README.md
 ```
 

@@ -45,7 +45,12 @@ Switching pipes:
   server to relaunch.
 
 Pitfalls:
-- don't reintroduce a project-local `ui_server.coffee` / `ui/index.html` — a
-  local `ui/index.html` would shadow (and likely break) the package's current UI.
+- never reintroduce a project-local `ui_server.coffee` (a separate server) —
+  the fused node is the only server. NOTE (publicist): this project *does* ship
+  a project-local `ui/index.html` + `ui/project.coffee` on purpose — it is the
+  restored bespoke publicist page (Contact Folders / Advanced-Raw) served via
+  the supported plugin path (same as puppeteer/writer). A project `ui/index.html`
+  shadows the package's shared shell by design here; keep its `ui/project.coffee`
+  endpoints in sync with what the page fetches.
 - don't treat `control_override.yaml` as a substitute for `override/<recipe>.yaml`.
 - for freeform UI text, prefer a `UI_textarea` directive over a bespoke endpoint.
